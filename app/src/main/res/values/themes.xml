@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.WhatsAppStatusSaver" parent="Theme.Material3.DayNight.NoActionBar" />
+
+    <!-- Rounded corners for grid thumbnails. -->
+    <style name="ShapeAppearance.StatusSaver.Thumb" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">12dp</item>
+    </style>
+
+    <!-- Full-screen viewer: always dark, draws behind transparent system bars. -->
+    <style name="Theme.StatusSaver.Viewer" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+
+    <!-- White icon button on the viewer's dark overlays (48dp touch target). -->
+    <style name="Widget.StatusSaver.ViewerButton" parent="">
+        <item name="android:layout_width">48dp</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+        <item name="android:scaleType">center</item>
+        <item name="tint">@android:color/white</item>
+    </style>
+
+    <!-- Icon button in the selection bar (48dp touch target). -->
+    <style name="Widget.StatusSaver.BarButton" parent="">
+        <item name="android:layout_width">48dp</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+        <item name="android:scaleType">center</item>
+        <item name="tint">?attr/colorOnSecondaryContainer</item>
+    </style>
+</resources>

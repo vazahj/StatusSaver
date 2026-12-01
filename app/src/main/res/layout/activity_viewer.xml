@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/pager"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Top bar; top padding is set from the status-bar inset in code. -->
+    <LinearLayout
+        android:id="@+id/topBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_viewer_top"
+        android:gravity="center_vertical"
+        android:minHeight="64dp"
+        android:orientation="horizontal"
+        android:paddingStart="4dp"
+        android:paddingEnd="4dp"
+        android:paddingBottom="16dp">
+
+        <ImageButton
+            android:id="@+id/back"
+            style="@style/Widget.StatusSaver.ViewerButton"
+            android:contentDescription="@string/viewer_back"
+            android:src="@drawable/ic_arrow_back" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="middle"
+                android:singleLine="true"
+                android:textAppearance="?attr/textAppearanceTitleMedium"
+                android:textColor="@android:color/white" />
+
+            <TextView
+                android:id="@+id/counter"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAppearance="?attr/textAppearanceBodySmall"
+                android:textColor="#B3FFFFFF" />
+        </LinearLayout>
+
+        <ImageButton
+            android:id="@+id/share"
+            style="@style/Widget.StatusSaver.ViewerButton"
+            android:contentDescription="@string/action_share"
+            android:src="@drawable/ic_share" />
+
+        <ImageButton
+            android:id="@+id/delete"
+            style="@style/Widget.StatusSaver.ViewerButton"
+            android:contentDescription="@string/action_delete"
+            android:src="@drawable/ic_delete" />
+
+        <ImageButton
+            android:id="@+id/more"
+            style="@style/Widget.StatusSaver.ViewerButton"
+            android:contentDescription="@string/viewer_more"
+            android:src="@drawable/ic_more_vert" />
+    </LinearLayout>
+</FrameLayout>

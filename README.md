@@ -1,0 +1,36 @@
+# Status Saver
+
+A small Android app that saves the WhatsApp and WhatsApp Business statuses you've viewed
+(images and videos) to `Downloads/StatusSaver` with one tap, and lets you browse them in-app.
+
+## Features
+- **Download All Statuses**: copies new statuses, skipping ones already saved (even if renamed).
+- **Saved grid**: thumbnails, newest first, with a badge on videos.
+- **Full-screen viewer**: swipe between statuses; pinch/double-tap zoom for images, play/pause/seek for videos.
+- **Actions**: share, rename, info, delete, open in another app.
+- **Multi-select**: long-press to select several, then share or delete them together.
+
+## How it reads statuses
+| Android | Reading WhatsApp's `.Statuses` folder | Saving |
+|---|---|---|
+| 11+ | Storage Access Framework, one-time grant on `Android/media` (persisted) | MediaStore → `Download/StatusSaver` |
+| 10 | Direct file access (`requestLegacyExternalStorage`) | MediaStore |
+| 7–9 | Direct file access | File + MediaScanner |
+
+No `MANAGE_EXTERNAL_STORAGE`, no `READ_MEDIA_*`, no `INTERNET` permission.
+
+## Build
+- Android Studio (AGP 9.5, Kotlin built in), JDK 17+ (Android Studio's bundled JBR works).
+- `./gradlew assembleDebug` → `app/build/outputs/apk/debug/app-debug.apk`
+- minSdk 24, targetSdk 34, compileSdk 37.
+
+Dependencies: AndroidX (core, appcompat, lifecycle, recyclerview, viewpager2) and Material Components, all Apache-2.0.
+Icons are from Google's Material Icons (Apache-2.0).
+
+## Known limitations
+- Only statuses you've opened in WhatsApp exist on the phone, and WhatsApp removes them after ~24 h.
+- WhatsApp has moved its storage folder before; paths live in `StatusSources.STATUS_DIRS`.
+- After reinstalling, Android 11+ hides files saved by the previous install from the in-app grid.
+- Google Play requires a newer targetSdk (35+) and is strict about status-saver apps (no WhatsApp branding, IP policy).
+
+*Not affiliated with WhatsApp or Meta.*

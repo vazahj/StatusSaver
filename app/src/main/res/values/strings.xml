@@ -1,0 +1,114 @@
+<resources>
+    <string name="app_name">Status Saver</string>
+
+    <string name="title">Status Saver</string>
+    <string name="subtitle">Saves every status you have viewed in WhatsApp and WhatsApp Business to Downloads/StatusSaver.</string>
+    <string name="download_all">Download All Statuses</string>
+    <string name="ready">Ready.</string>
+
+    <string name="scanning">Looking for statuses…</string>
+    <string name="saving_progress">Saving %1$d of %2$d…</string>
+    <plurals name="saved_result">
+        <item quantity="one">%d status saved</item>
+        <item quantity="other">%d statuses saved</item>
+    </plurals>
+    <string name="no_new_statuses">No new statuses found</string>
+    <string name="no_statuses_found">No statuses found. Open WhatsApp, view some statuses, then try again.</string>
+    <plurals name="some_failed">
+        <item quantity="one">%d file could not be copied.</item>
+        <item quantity="other">%d files could not be copied.</item>
+    </plurals>
+
+    <string name="error_generic">Couldn\'t save statuses: %s</string>
+
+    <string name="permission_denied">Storage permission is needed to read WhatsApp statuses. If you chose \"Don\'t ask again\", allow it in Settings › Apps › Status Saver › Permissions.</string>
+    <string name="folder_needed_title">Allow folder access</string>
+    <string name="folder_needed_message">Android only lets this app read WhatsApp\'s status folder if you allow it once.\n\nOn the next screen, make sure the folder shown is \"media\" (inside Android), then tap \"Use this folder\" and \"Allow\".</string>
+    <string name="folder_needed_continue">Continue</string>
+    <string name="folder_wrong">That folder doesn\'t contain WhatsApp statuses. Tap the button again and choose Android › media.</string>
+    <string name="folder_cancelled">Folder access was not granted.</string>
+    <string name="picker_unavailable">This device has no system folder picker.</string>
+    <string name="cancel">Cancel</string>
+
+    <!-- Saved statuses grid -->
+    <string name="saved_header_empty">Saved statuses</string>
+    <plurals name="saved_header">
+        <item quantity="one">Saved statuses (%d)</item>
+        <item quantity="other">Saved statuses (%d)</item>
+    </plurals>
+    <string name="saved_empty">Statuses you download will appear here.</string>
+    <string name="saved_item_image">Image %s</string>
+    <string name="saved_item_video">Video %s</string>
+
+    <!-- Item actions -->
+    <string name="action_open_with">Open with another app</string>
+    <string name="action_share">Share</string>
+    <string name="action_rename">Rename</string>
+    <string name="action_info">Info</string>
+    <string name="action_delete">Delete</string>
+    <string name="share_chooser_title">Share status</string>
+    <string name="no_app_to_open">No app on this phone can open this file.</string>
+
+    <string name="rename_title">Rename</string>
+    <string name="rename_hint">Name</string>
+    <string name="rename_save">Save</string>
+    <string name="rename_error_empty">Enter a name.</string>
+    <string name="rename_error_invalid">Names can\'t contain / \\ : * ? \" &lt; &gt; | or start with a dot.</string>
+    <string name="rename_error_taken">A saved status already has that name.</string>
+    <string name="renamed">Renamed</string>
+
+    <string name="delete_title">Delete this status?</string>
+    <string name="delete_message">It will be removed from Downloads/StatusSaver on this phone.</string>
+    <string name="deleted">Deleted</string>
+
+    <!-- Multi-select -->
+    <string name="saved_hint">Tap to view · long-press to select several</string>
+    <plurals name="selection_count">
+        <item quantity="one">%d selected</item>
+        <item quantity="other">%d selected</item>
+    </plurals>
+    <string name="selection_close">Cancel selection</string>
+    <string name="selection_select_all">Select all</string>
+    <string name="a11y_select">Select</string>
+    <string name="state_selected">Selected</string>
+    <string name="state_not_selected">Not selected</string>
+    <plurals name="delete_many_title">
+        <item quantity="one">Delete %d status?</item>
+        <item quantity="other">Delete %d statuses?</item>
+    </plurals>
+    <string name="delete_many_message">They will be removed from Downloads/StatusSaver on this phone.</string>
+    <plurals name="deleted_many">
+        <item quantity="one">%d status deleted</item>
+        <item quantity="other">%d statuses deleted</item>
+    </plurals>
+    <plurals name="delete_failed">
+        <item quantity="one">%d couldn\'t be deleted</item>
+        <item quantity="other">%d couldn\'t be deleted</item>
+    </plurals>
+
+    <!-- Viewer -->
+    <string name="viewer_back">Back</string>
+    <string name="viewer_more">More options</string>
+    <string name="viewer_position">%1$d of %2$d</string>
+    <string name="viewer_play">Play</string>
+    <string name="viewer_pause">Pause</string>
+    <string name="viewer_seek">Video position</string>
+    <string name="viewer_zero_time">0:00</string>
+    <string name="viewer_cant_open">Can\'t open this image.</string>
+    <string name="viewer_cant_play">Can\'t play this video.</string>
+
+    <string name="action_failed">That didn\'t work. The file may have been moved or deleted.</string>
+
+    <string name="info_title">Details</string>
+    <string name="info_ok">OK</string>
+    <string name="info_name">Name</string>
+    <string name="info_type">Type</string>
+    <string name="info_size">Size</string>
+    <string name="info_resolution">Resolution</string>
+    <string name="info_duration">Duration</string>
+    <string name="info_saved_on">Saved on</string>
+    <string name="info_location">Location</string>
+    <string name="info_type_image">Image (%s)</string>
+    <string name="info_type_video">Video (%s)</string>
+    <string name="info_location_value">Download/StatusSaver</string>
+</resources>
