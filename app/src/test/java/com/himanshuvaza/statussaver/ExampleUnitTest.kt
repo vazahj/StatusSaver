@@ -1,4 +1,4 @@
-package com.kinkeep.whatsappstatussaver
+package com.himanshuvaza.statussaver
 
 import org.junit.Test
 

@@ -29,7 +29,15 @@ No `MANAGE_EXTERNAL_STORAGE`, no `READ_MEDIA_*`, no `INTERNET` permission.
 ## Build
 - Android Studio (AGP 9.5, Kotlin built in), JDK 17+ (Android Studio's bundled JBR works).
 - `./gradlew assembleDebug` → `app/build/outputs/apk/debug/app-debug.apk`
-- minSdk 24, targetSdk 34, compileSdk 37.
+- minSdk 24, targetSdk 36, compileSdk 37. Package: `com.himanshuvaza.statussaver`.
+- Release (Play): `./gradlew bundleRelease` → `app/build/outputs/bundle/release/app-release.aab`.
+  Signing reads `keystore.properties` at the project root (not committed):
+  ```
+  storeFile=C:/path/to/upload-keystore.jks
+  storePassword=...
+  keyAlias=upload
+  keyPassword=...
+  ```
 
 Dependencies: AndroidX (core, appcompat, lifecycle, recyclerview, viewpager2) and Material Components, all Apache-2.0.
 Icons are from Google's Material Icons (Apache-2.0).
@@ -38,7 +46,7 @@ Icons are from Google's Material Icons (Apache-2.0).
 - Only statuses you've opened in WhatsApp exist on the phone, and WhatsApp removes them after ~24 h.
 - WhatsApp has moved its storage folder before; paths live in `StatusSources.STATUS_DIRS`.
 - After reinstalling, Android 11+ hides files saved by the previous install from the in-app grid.
-- Google Play requires a newer targetSdk (35+) and is strict about status-saver apps (no WhatsApp branding, IP policy).
+- Google Play is strict about status-saver apps: no WhatsApp name/logo in the title or icon; keep the "not affiliated" disclaimer.
 
 ## Developer
 **Himanshu Vaza**

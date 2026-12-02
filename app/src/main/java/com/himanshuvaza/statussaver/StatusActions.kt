@@ -1,4 +1,4 @@
-package com.kinkeep.whatsappstatussaver
+package com.himanshuvaza.statussaver
 
 import android.app.Activity
 import android.content.ActivityNotFoundException
@@ -21,7 +21,7 @@ import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
-import com.kinkeep.whatsappstatussaver.databinding.DialogRenameBinding
+import com.himanshuvaza.statussaver.databinding.DialogRenameBinding
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext

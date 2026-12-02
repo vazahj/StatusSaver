@@ -16,3 +16,8 @@ local.properties
 
 # Kotlin 2.x compiler caches
 .kotlin/
+
+# Release signing: never commit keys or passwords
+keystore.properties
+*.jks
+*.keystore

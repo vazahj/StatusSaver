@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- One grid cell: square, rounded thumbnail; play badge for videos. -->
-<com.kinkeep.whatsappstatussaver.SquareFrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<com.himanshuvaza.statussaver.SquareFrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -36,4 +36,4 @@
         android:importantForAccessibility="no"
         android:src="@drawable/ic_circle_outline"
         android:visibility="gone" />
-</com.kinkeep.whatsappstatussaver.SquareFrameLayout>
+</com.himanshuvaza.statussaver.SquareFrameLayout>

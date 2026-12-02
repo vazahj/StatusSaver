@@ -1,4 +1,4 @@
-package com.kinkeep.whatsappstatussaver
+package com.himanshuvaza.statussaver
 
 import android.app.RecoverableSecurityException
 import android.content.ContentUris
@@ -29,7 +29,7 @@ import androidx.core.view.isVisible
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.kinkeep.whatsappstatussaver.databinding.ItemSavedStatusBinding
+import com.himanshuvaza.statussaver.databinding.ItemSavedStatusBinding
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job

@@ -1,4 +1,4 @@
-package com.kinkeep.whatsappstatussaver
+package com.himanshuvaza.statussaver
 
 import android.annotation.SuppressLint
 import android.app.Application
@@ -44,9 +44,9 @@ import androidx.lifecycle.viewModelScope
 import androidx.viewpager2.adapter.FragmentStateAdapter
 import androidx.viewpager2.widget.ViewPager2
 import com.google.android.material.color.DynamicColors
-import com.kinkeep.whatsappstatussaver.databinding.ActivityViewerBinding
-import com.kinkeep.whatsappstatussaver.databinding.PageImageBinding
-import com.kinkeep.whatsappstatussaver.databinding.PageVideoBinding
+import com.himanshuvaza.statussaver.databinding.ActivityViewerBinding
+import com.himanshuvaza.statussaver.databinding.PageImageBinding
+import com.himanshuvaza.statussaver.databinding.PageVideoBinding
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow

@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "WhatsApp Status Saver"
+rootProject.name = "StatusSaver"
 include(":app")
