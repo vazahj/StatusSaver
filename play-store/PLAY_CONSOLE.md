@@ -43,14 +43,25 @@ Store listing text lives in `fastlane/metadata/android/en-US/` (copy-paste each 
 
 **Sensitive permissions:** none. The release build declares only `READ_EXTERNAL_STORAGE` (maxSdk 29) and `WRITE_EXTERNAL_STORAGE` (maxSdk 28). No `MANAGE_EXTERNAL_STORAGE`, no `READ_MEDIA_*`, so no Permissions Declaration Form is needed.
 
-## Graphics (you need to make these)
-| Asset | Size | Notes |
+## Graphics (ready in `fastlane/metadata/android/en-US/images/`)
+| Asset | File | Size |
 |---|---|---|
-| App icon | 512 × 512 PNG, 32-bit, ≤ 1 MB | Same design as the launcher icon (ring + arrow) |
-| Feature graphic | 1024 × 500 PNG/JPG | Required. No WhatsApp logo. |
-| Phone screenshots | 2–8, 16:9 or 9:16, 320–3840 px | Main screen, grid, viewer, About. Use your own/test statuses, not contacts' private photos. |
+| App icon | `icon.png` | 512 × 512 (Play adds the rounded mask) |
+| Feature graphic | `featureGraphic.png` | 1024 × 500 |
+| Phone screenshots | `phoneScreenshots/1_en-US.png` … `6_en-US.png` | 1080 × 1920 |
 
-Do not use the WhatsApp logo, name in large type, or WhatsApp screenshots in any graphic.
+Screenshots are real captures of the release build on an emulator, filled with original demo
+images (no people, no real contacts' statuses) and framed with a caption:
+1. Save every status in one tap (grid) · 2. View full-screen, swipe and zoom · 3. Play videos right in the app ·
+4. Share or delete several at once · 5. Rename, share and see every detail · 6. Private by design (privacy policy)
+
+To regenerate after UI changes (`play-store/tools/`):
+1. `python demo_images.py <dir>` makes the demo statuses; push them to
+   `/sdcard/Android/media/com.whatsapp/WhatsApp/Media/.Statuses` on the **StatusSaverShots** emulator.
+2. Install the release APK there, run the app and capture 1080×2400 screenshots (`emu.py` helps: `tap-id`, `long-id`, `shot`).
+3. `python compose_store_graphics.py <raw dir> fastlane/metadata/android/en-US`
+
+Never use the WhatsApp logo, WhatsApp screenshots, or real people's statuses in store graphics.
 
 ## Release
 1. Build: `./gradlew bundleRelease` → `app/build/outputs/bundle/release/app-release.aab`

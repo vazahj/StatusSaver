@@ -6,7 +6,10 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
+import android.text.Spanned
+import android.text.SpannableStringBuilder
 import android.text.method.LinkMovementMethod
+import android.text.style.BulletSpan
 import androidx.activity.enableEdgeToEdge
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AppCompatActivity
@@ -101,8 +104,31 @@ class DocumentActivity : AppCompatActivity() {
         val doc = runCatching { Doc.valueOf(intent.getStringExtra(EXTRA_DOC).orEmpty()) }.getOrDefault(Doc.GUIDELINES)
         binding.toolbar.title = getString(doc.title)
         binding.toolbar.setNavigationOnClickListener { finish() }
-        binding.body.text = HtmlCompat.fromHtml(getString(doc.body).trim(), HtmlCompat.FROM_HTML_MODE_LEGACY)
+        binding.body.text = withRoomyBullets(
+            HtmlCompat.fromHtml(getString(doc.body).trim(), HtmlCompat.FROM_HTML_MODE_LEGACY),
+            binding.body.currentTextColor,
+        )
         binding.body.movementMethod = LinkMovementMethod.getInstance() // email / web links open the right app
+    }
+
+    /** Html's default bullet sits 2 px from the text ("•Text"); give it a readable gap and size. */
+    private fun withRoomyBullets(text: Spanned, color: Int): CharSequence {
+        val out = SpannableStringBuilder(text)
+        val density = resources.displayMetrics.density
+        val gap = (12 * density).toInt()
+        for (old in out.getSpans(0, out.length, BulletSpan::class.java)) {
+            val start = out.getSpanStart(old)
+            val end = out.getSpanEnd(old)
+            val flags = out.getSpanFlags(old)
+            out.removeSpan(old)
+            val bullet = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                BulletSpan(gap, color, (2.5f * density).toInt())
+            } else {
+                BulletSpan(gap)
+            }
+            out.setSpan(bullet, start, end, flags)
+        }
+        return out
     }
 
     companion object {
