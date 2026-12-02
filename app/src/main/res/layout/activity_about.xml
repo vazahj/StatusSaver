@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        app:navigationContentDescription="@string/viewer_back"
+        app:navigationIcon="@drawable/ic_arrow_back"
+        app:title="@string/about_title" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="24dp">
+
+            <!-- App header -->
+            <ImageView
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="16dp"
+                android:importantForAccessibility="no"
+                android:src="@mipmap/ic_launcher" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:gravity="center"
+                android:text="@string/app_name"
+                android:textAppearance="?attr/textAppearanceHeadlineSmall" />
+
+            <TextView
+                android:id="@+id/version"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:textAppearance="?attr/textAppearanceBodyMedium"
+                android:textColor="?attr/colorOnSurfaceVariant" />
+
+            <!-- Developer -->
+            <TextView
+                style="@style/Widget.StatusSaver.SectionHeader"
+                android:accessibilityHeading="true"
+                android:text="@string/about_section_developer" />
+
+            <TextView
+                android:id="@+id/rowDeveloper"
+                style="@style/Widget.StatusSaver.ListRow"
+                android:clickable="false"
+                android:drawableStart="@drawable/ic_person"
+                android:focusable="false"
+                android:text="@string/developer_name" />
+
+            <TextView
+                android:id="@+id/rowWebsite"
+                style="@style/Widget.StatusSaver.ListRow"
+                android:drawableStart="@drawable/ic_link"
+                android:text="@string/developer_website" />
+
+            <TextView
+                android:id="@+id/rowEmail"
+                style="@style/Widget.StatusSaver.ListRow"
+                android:drawableStart="@drawable/ic_email"
+                android:text="@string/developer_email" />
+
+            <!-- Help & legal -->
+            <TextView
+                style="@style/Widget.StatusSaver.SectionHeader"
+                android:accessibilityHeading="true"
+                android:text="@string/about_section_help" />
+
+            <TextView
+                android:id="@+id/rowGuidelines"
+                style="@style/Widget.StatusSaver.ListRow"
+                android:drawableStart="@drawable/ic_help"
+                android:text="@string/doc_guidelines_title" />
+
+            <TextView
+                android:id="@+id/rowPrivacy"
+                style="@style/Widget.StatusSaver.ListRow"
+                android:drawableStart="@drawable/ic_lock"
+                android:text="@string/doc_privacy_title" />
+
+            <TextView
+                android:id="@+id/rowLicences"
+                style="@style/Widget.StatusSaver.ListRow"
+                android:drawableStart="@drawable/ic_code"
+                android:text="@string/doc_licences_title" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:gravity="center"
+                android:paddingStart="24dp"
+                android:paddingEnd="24dp"
+                android:text="@string/about_not_affiliated"
+                android:textAppearance="?attr/textAppearanceBodySmall"
+                android:textColor="?attr/colorOnSurfaceVariant" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

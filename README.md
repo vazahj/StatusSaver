@@ -9,6 +9,13 @@ A small Android app that saves the WhatsApp and WhatsApp Business statuses you'v
 - **Full-screen viewer**: swipe between statuses; pinch/double-tap zoom for images, play/pause/seek for videos.
 - **Actions**: share, rename, info, delete, open in another app.
 - **Multi-select**: long-press to select several, then share or delete them together.
+- **About** (ⓘ on the main screen): developer details, user guidelines, privacy policy and open-source licences.
+
+## Policies
+- [Privacy policy](PRIVACY.md): the app collects no data and has no Internet permission.
+- [User guidelines](GUIDELINES.md): how to use the app, responsible use, troubleshooting.
+
+The same texts are shown in the app (`app/src/main/res/values/docs.xml`); keep both in sync.
 
 ## How it reads statuses
 | Android | Reading WhatsApp's `.Statuses` folder | Saving |
@@ -32,5 +39,10 @@ Icons are from Google's Material Icons (Apache-2.0).
 - WhatsApp has moved its storage folder before; paths live in `StatusSources.STATUS_DIRS`.
 - After reinstalling, Android 11+ hides files saved by the previous install from the in-app grid.
 - Google Play requires a newer targetSdk (35+) and is strict about status-saver apps (no WhatsApp branding, IP policy).
+
+## Developer
+**Himanshu Vaza**
+Website: [himanshuvaza.com](https://himanshuvaza.com)
+Email: [hello@himanshuvaza.com](mailto:hello@himanshuvaza.com)
 
 *Not affiliated with WhatsApp or Meta.*

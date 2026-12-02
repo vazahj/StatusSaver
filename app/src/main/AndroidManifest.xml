@@ -43,6 +43,14 @@
             android:exported="false"
             android:theme="@style/Theme.StatusSaver.Viewer" />
 
+        <!-- About, user guidelines, privacy policy, licences (internal only). -->
+        <activity
+            android:name=".AboutActivity"
+            android:exported="false" />
+        <activity
+            android:name=".DocumentActivity"
+            android:exported="false" />
+
         <!-- Android 7–9 only: lets Open/Share hand saved files to other apps as content:// URIs. -->
         <provider
             android:name="androidx.core.content.FileProvider"

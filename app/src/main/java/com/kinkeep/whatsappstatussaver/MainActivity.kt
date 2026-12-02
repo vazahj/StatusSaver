@@ -107,6 +107,7 @@ class MainActivity : AppCompatActivity() {
         viewModel = ViewModelProvider(this)[StatusViewModel::class.java]
 
         binding.downloadButton.setOnClickListener { onDownloadClicked() }
+        binding.aboutButton.setOnClickListener { startActivity(Intent(this, AboutActivity::class.java)) }
 
         adapter = SavedStatusAdapter(
             thumbnails = viewModel.thumbnails,

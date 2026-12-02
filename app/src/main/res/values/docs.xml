@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Developer details and the in-app documents (shown by DocumentActivity via HtmlCompat).
+  Keep these in sync with PRIVACY.md and GUIDELINES.md at the repo root.
+  Uses typographic apostrophes (’) so no escaping is needed inside CDATA.
+-->
+<resources>
+
+    <!-- Developer -->
+    <string name="developer_name" translatable="false">Himanshu Vaza</string>
+    <string name="developer_website" translatable="false">himanshuvaza.com</string>
+    <string name="developer_website_url" translatable="false">https://himanshuvaza.com</string>
+    <string name="developer_email" translatable="false">hello@himanshuvaza.com</string>
+
+    <!-- User guidelines -->
+    <string name="doc_guidelines_title">User guidelines</string>
+    <string name="doc_guidelines_body"><![CDATA[
+<b>Getting started</b><br>
+1. Open WhatsApp and view the statuses you want. Only statuses you have opened are stored on your phone, and WhatsApp removes them after about 24 hours.<br>
+2. Open Status Saver and tap <b>Download All Statuses</b>.<br>
+3. First time on Android 11 or later: tap <b>Continue</b>, check that the folder shown is <b>media</b> (inside Android), then tap <b>Use this folder</b> and <b>Allow</b>. You only do this once.<br>
+4. Saved statuses appear in the app and in your gallery under <b>Download/StatusSaver</b>.
+<p><b>Using your saved statuses</b></p>
+<ul>
+<li>Tap a status to view it full-screen. Swipe left or right for the next one.</li>
+<li>Pinch or double-tap to zoom photos. Videos play automatically; tap the screen to show or hide the controls.</li>
+<li>In the viewer, use <b>Share</b> and <b>Delete</b>, or <b>⋮</b> for Info, Rename and Open with another app.</li>
+<li>Long-press a status in the list to select several, then share or delete them together.</li>
+</ul>
+<p><b>Please use the app responsibly</b></p>
+<ul>
+<li>A status belongs to the person who posted it. Save only statuses you are allowed to keep.</li>
+<li>Ask before reposting or sharing someone else’s photo or video, and never use it to embarrass, harass, threaten or impersonate anyone.</li>
+<li>Respect copyright: music, films, artwork and other content made by others may be protected.</li>
+<li>Delete saved statuses you no longer need, especially personal ones.</li>
+<li>Follow WhatsApp’s Terms of Service and the laws where you live.</li>
+</ul>
+<p><b>Troubleshooting</b></p>
+<ul>
+<li><b>“No statuses found”</b>: open WhatsApp, view some statuses, then try again.</li>
+<li><b>“That folder doesn’t contain WhatsApp statuses”</b>: tap the button again and choose Android › media.</li>
+<li><b>Nothing new is saved</b>: statuses you already saved (even if renamed) are skipped on purpose.</li>
+<li><b>Reset folder access</b>: Settings › Apps › Status Saver › Storage › Clear storage. This also forgets renamed files, so they may be saved again.</li>
+</ul>
+<p><b>Need help?</b><br>
+Email <a href="mailto:hello@himanshuvaza.com">hello@himanshuvaza.com</a>.</p>
+<p><i>Status Saver is an independent app and is not affiliated with, endorsed by or sponsored by WhatsApp or Meta.</i></p>
+]]></string>
+
+    <!-- Privacy policy -->
+    <string name="doc_privacy_title">Privacy policy</string>
+    <string name="doc_privacy_body"><![CDATA[
+<p><i>Effective date: 2 December 2026</i></p>
+<p>Status Saver (“the app”) is developed by Himanshu Vaza. This policy explains what the app does with your information.</p>
+<p><b>In short: the app does not collect, send, share or sell any personal data. Everything stays on your phone.</b></p>
+<p><b>Information we collect</b><br>
+None. The app has no accounts, no analytics, no advertising and no crash reporting. It does not request the Internet permission, so it cannot send anything from your phone.</p>
+<p><b>What the app accesses on your phone</b></p>
+<ul>
+<li><b>WhatsApp status folders (read-only).</b> On Android 11 and later you grant access to the Android › media folder once, using Android’s own folder picker. On Android 10 and earlier the app asks for the storage permission. The app only reads image and video files in the “.Statuses” folders of WhatsApp and WhatsApp Business.</li>
+<li><b>Download/StatusSaver.</b> Statuses you save are copied to this folder so they also appear in your gallery. You can rename or delete them in the app or with any file manager.</li>
+<li><b>A small settings file.</b> When you rename a saved status, the app remembers its original file name so the same status is not saved twice. This list is kept in the app’s private storage.</li>
+</ul>
+<p><b>Sharing</b><br>
+A file leaves the app only when you tap Share or Open with another app, and only to the app you choose.</p>
+<p><b>Backups</b><br>
+If Android backup is turned on, Android may include the app’s small settings file in your phone’s backup to your Google account. Saved statuses are ordinary files in Download and follow your phone’s own backup settings.</p>
+<p><b>Your choices</b></p>
+<ul>
+<li>Delete any saved status in the app or with a file manager.</li>
+<li>Withdraw folder access and erase the app’s settings: Settings › Apps › Status Saver › Storage › Clear storage, or uninstall the app.</li>
+<li>Uninstalling removes the app and its settings. Files already saved in Download/StatusSaver stay until you delete them.</li>
+</ul>
+<p><b>Other people’s content</b><br>
+Statuses are posted by your contacts. Please respect their privacy; see the User guidelines.</p>
+<p><b>Children</b><br>
+The app is not intended for children under 13. Because it collects no data, it collects none from children.</p>
+<p><b>Changes to this policy</b><br>
+If this policy changes, the updated version will be included in an app update with a new effective date.</p>
+<p><b>Contact</b><br>
+Himanshu Vaza<br>
+Email: <a href="mailto:hello@himanshuvaza.com">hello@himanshuvaza.com</a><br>
+Website: <a href="https://himanshuvaza.com">himanshuvaza.com</a></p>
+<p><i>Status Saver is not affiliated with WhatsApp or Meta.</i></p>
+]]></string>
+
+    <!-- Open-source licences -->
+    <string name="doc_licences_title">Open-source licences</string>
+    <string name="doc_licences_body"><![CDATA[
+<p>Status Saver is built with these open-source components. Each is licensed under the
+<a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License, Version 2.0</a>.</p>
+<ul>
+<li>AndroidX Core, AppCompat, Activity, Fragment and Lifecycle, © The Android Open Source Project</li>
+<li>AndroidX RecyclerView and ViewPager2, © The Android Open Source Project</li>
+<li>Material Components for Android, © Google LLC</li>
+<li>Kotlin standard library and kotlinx.coroutines, © JetBrains s.r.o. and Kotlin contributors</li>
+<li>Material Icons, © Google LLC</li>
+</ul>
+<p>Licensed under the Apache License, Version 2.0. You may obtain a copy of the License at
+<a href="https://www.apache.org/licenses/LICENSE-2.0">apache.org/licenses/LICENSE-2.0</a>. Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an “AS IS” BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</p>
+]]></string>
+</resources>
