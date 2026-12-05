@@ -2,8 +2,9 @@
 
   python compose_store_graphics.py <raw_screenshot_dir> <fastlane en-US dir>
 
-Raw screenshots (1080x2400, taken on an emulator with demo content, see demo_images.py):
-  1_main.png 2_viewer_photo.png 3_viewer_video.png 4_select.png 5_info.png 7_privacy.png
+Raw screenshots (1080x2400, demo content only: see demo_images.py and the "demo" build in
+play-store/PLAY_CONSOLE.md; status bar already replaced with a plain 12:00 one):
+  1_picker.png 2_viewer_photo.png 3_viewer_video.png 4_select.png 5_info.png 7_privacy.png
 Writes: images/phoneScreenshots/1..6_en-US.png (1080x1920), images/featureGraphic.png (1024x500),
         images/icon.png (512x512).
 """
@@ -13,7 +14,7 @@ import sys
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-RAW, OUT = sys.argv[1], sys.argv[2]
+RAW = OUT = None                             # set from the command line in __main__
 FONT_BOLD = "C:/Windows/Fonts/segoeuib.ttf"
 FONT_REG = "C:/Windows/Fonts/segoeui.ttf"
 LAUNCHER_GREEN = (0x25, 0xD3, 0x66)          # same as res/values/colors.xml
@@ -21,7 +22,7 @@ BG_TOP, BG_BOTTOM = (0x16, 0x9A, 0x52), (0x0B, 0x5E, 0x35)   # darker greens so 
 SS = 4                                       # supersampling for smooth edges
 
 SHOTS = [
-    ("1_main.png", "Save every status\nin one tap"),
+    ("1_picker.png", "Choose which\nstatuses to save"),
     ("2_viewer_photo.png", "View full-screen,\nswipe and zoom"),
     ("3_viewer_video.png", "Play videos\nright in the app"),
     ("4_select.png", "Share or delete\nseveral at once"),
@@ -141,9 +142,9 @@ def feature_graphic():
     drop_shadow(canvas, icon, (64, 70), blur=12, offset=6, alpha=90)
     d.text((62, 222), "Status Saver", font=ImageFont.truetype(FONT_BOLD, 74), fill="white")
     f = ImageFont.truetype(FONT_REG, 33)
-    d.text((66, 330), "Save statuses in one tap.", font=f, fill=(235, 255, 242))
+    d.text((66, 330), "Pick the statuses you want to save.", font=f, fill=(235, 255, 242))
     d.text((66, 374), "Private, offline and ad-free.", font=f, fill=(235, 255, 242))
-    ph = phone(Image.open(os.path.join(RAW, "1_main.png")), 300)
+    ph = phone(Image.open(os.path.join(RAW, "1_picker.png")), 300)
     drop_shadow(canvas, ph, (W - ph.width - 70, 52), blur=18, offset=10)
     path = os.path.join(OUT, "images", "featureGraphic.png")
     canvas.convert("RGB").save(path, optimize=True)
@@ -159,6 +160,7 @@ def store_icon():
 
 
 if __name__ == "__main__":
+    RAW, OUT = sys.argv[1], sys.argv[2]
     os.makedirs(os.path.join(OUT, "images"), exist_ok=True)
     screenshots()
     feature_graphic()

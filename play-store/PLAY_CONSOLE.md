@@ -78,7 +78,7 @@ To regenerate after UI changes (no emulator on this laptop; use a phone):
    `long-id`, `shot`; set `emu.SERIAL` to the phone).
 3. Replace the phone's status bar (top 107 px on the realme) with a plain 12:00 one, then
    `python play-store/tools/compose_store_graphics.py <raw dir> fastlane/metadata/android/en-US`
-   (its SHOTS captions and feature-graphic text still need the wording above).
+   (raw names: `1_picker.png 2_viewer_photo.png 3_viewer_video.png 4_select.png 5_info.png 7_privacy.png`).
 4. Afterwards delete the demo pictures the demo app saved into `Download/StatusSaver` (uppercase names);
    that folder is shared with the real app and the gallery.
 
