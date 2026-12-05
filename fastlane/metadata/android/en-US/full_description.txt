@@ -1,14 +1,15 @@
-Save the statuses you’ve viewed with one tap, browse them in a clean built-in gallery, and share them whenever you like. Status Saver works completely offline and collects no data.
+Pick the statuses you’ve viewed and save just the ones you want, browse them in a clean built-in gallery, and share them whenever you like. Status Saver works completely offline and collects no data.
 
 How it works
 1. Open WhatsApp or WhatsApp Business and view the statuses you want to keep.
-2. Open Status Saver and tap “Download All Statuses”.
-3. On Android 11 and later, allow access to the Android › media folder once. That’s it.
+2. Open Status Saver and tap “Choose Statuses to Save”. On Android 11 and later, allow access to the Android › media folder once.
+3. Tick the statuses you want and tap Save. Not sure? Tap one to see it full-screen and save it from there.
 
-New photos and videos are copied to Download/StatusSaver, so they also appear in your gallery. Statuses you’ve already saved are skipped automatically, even if you renamed them.
+Saved photos and videos go to Download/StatusSaver, so they also appear in your gallery. Statuses you’ve already saved are marked, even if you renamed them, so nothing is saved twice.
 
 Features
-• Save all viewed photo and video statuses in one tap, from both the regular and the Business app
+• Choose exactly which photo and video statuses to save, or select them all, from both the regular and the Business app
+• Preview any status full-screen before you save it
 • Built-in gallery of your saved statuses, newest first
 • Full-screen viewer: swipe between statuses, pinch or double-tap to zoom photos, play and seek videos
 • Share, rename, delete and view details (size, resolution, length, date saved)

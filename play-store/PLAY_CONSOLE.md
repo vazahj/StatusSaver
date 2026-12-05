@@ -7,7 +7,7 @@ Store listing text lives in `fastlane/metadata/android/en-US/` (copy-paste each 
 | App name | `title.txt` | 30 |
 | Short description | `short_description.txt` | 80 |
 | Full description | `full_description.txt` | 4000 |
-| Release notes (v1.0, versionCode 1) | `changelogs/1.txt` | 500 |
+| Release notes (v1.0, versionCode 2) | `changelogs/2.txt` | 500 |
 
 ## App details
 - **App or game:** App · **Free or paid:** Free (cannot be changed to paid later)
@@ -23,7 +23,7 @@ Store listing text lives in `fastlane/metadata/android/en-US/` (copy-paste each 
 
 **Sign-in details** (formerly "App access"): "Is any part of your app restricted?" → **No** (no login, payments, codes or second device).
 If a reviewer ever asks how to test, use:
-> No login is needed. To see the app working: install WhatsApp (or WhatsApp Business) on the device, view at least one status, then open Status Saver and tap "Download All Statuses". On Android 11+, tap Continue and then "Use this folder" → "Allow" on the Android/media folder. Saved items appear in the grid; tap one to open the viewer.
+> No login is needed. To see the app working: install WhatsApp (or WhatsApp Business) on the device, view at least one status, then open Status Saver and tap "Choose Statuses to Save". On Android 11+, tap Continue and then "Use this folder" → "Allow" on the Android/media folder. Tick one or more statuses and tap Save; they appear in the grid on the main screen. Tap one there to open the viewer.
 
 **Content rating** (IARC questionnaire; completing it accepts IARC's Terms of Use): contact email hello@himanshuvaza.com, category *All other app types*.
 - Ratings-relevant content in the app package: **No**.
@@ -59,6 +59,9 @@ Screenshots are real captures of the release build on an emulator, filled with o
 images (no people, no real contacts' statuses) and framed with a caption:
 1. Save every status in one tap (grid) · 2. View full-screen, swipe and zoom · 3. Play videos right in the app ·
 4. Share or delete several at once · 5. Rename, share and see every detail · 6. Private by design (privacy policy)
+
+**Out of date since versionCode 2** (choose-and-save picker): screenshot 1's caption and the feature graphic
+("Save statuses in one tap", old "Download All Statuses" button) need new captures that show the picker.
 
 To regenerate after UI changes (`play-store/tools/`):
 1. `python demo_images.py <dir>` makes the demo statuses; push them to
