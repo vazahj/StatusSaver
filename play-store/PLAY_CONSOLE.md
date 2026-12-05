@@ -102,12 +102,13 @@ App "Status Saver: No Ads", package `com.himanshuvaza.statussaver`, default lang
 - **Store listing** published the same day: title "Status Saver: No Ads", new short and full description. Review
   approved them, although the listing editor still shows "app name: Should not use keywords that indicate price or
   promotion" and a "may not be promoted" notice on the short description ("ad-free").
-- **Testers:** 11 opted in (email list "Status Saver Testers"); 12 needed before the 14-day clock counts.
-- **Graphics:** new screenshots 1, 2, 4, 5, 6 and feature graphic are in the repo (5 Dec) but **not uploaded yet**;
-  the Console still shows the old "Download All Statuses" ones.
+- **Testers:** the dashboard showed "Have at least 12 testers opted-in" as done on 5 Dec 2026 (email list
+  "Status Saver Testers"). Keep 12+ opted in for 14 days in a row.
+- **Graphics:** new feature graphic and screenshots uploaded on 5 Dec 2026 (asset names `featureGraphic_v2.png`,
+  `1_en-US_v2.png` … `6_en-US_v2.png`; screenshot 3 reuses the identical `3_en-US.png`), all 7 labelled as AI-assisted
+  (icon not labelled). **Sent for review** the same day; they go live only after approval **and** a Publish press.
 
 **Next:**
-1. Get one more tester opted in (12+), then keep 12+ opted in for 14 days in a row.
-2. Upload the new feature graphic and screenshots 1, 2, 4, 5, 6 (store listing), label them as AI-assisted,
-   send for review and Publish.
+1. When the graphics review is approved: Publishing overview → **Publish**.
+2. Keep 12+ testers opted in for 14 days in a row.
 3. Dashboard → **Apply for production**.
