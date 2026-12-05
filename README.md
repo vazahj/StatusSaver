@@ -1,10 +1,11 @@
 # Status Saver
 
 A small Android app that saves the WhatsApp and WhatsApp Business statuses you've viewed
-(images and videos) to `Downloads/StatusSaver` with one tap, and lets you browse them in-app.
+(images and videos) to `Downloads/StatusSaver`: you pick which ones, and browse them in-app.
 
 ## Features
-- **Download All Statuses**: copies new statuses, skipping ones already saved (even if renamed).
+- **Choose Statuses to Save**: a picker grid of the statuses on the phone; tick the ones to keep (tap to preview
+  full-screen) and tap Save. Ones already saved (even if renamed) are marked and can't be picked again.
 - **Saved grid**: thumbnails, newest first, with a badge on videos.
 - **Full-screen viewer**: swipe between statuses; pinch/double-tap zoom for images, play/pause/seek for videos.
 - **Actions**: share, rename, info, delete, open in another app.

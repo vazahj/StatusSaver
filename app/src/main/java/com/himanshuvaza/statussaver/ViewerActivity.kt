@@ -44,14 +44,20 @@ import androidx.lifecycle.viewModelScope
 import androidx.viewpager2.adapter.FragmentStateAdapter
 import androidx.viewpager2.widget.ViewPager2
 import com.google.android.material.color.DynamicColors
+import com.google.android.material.snackbar.Snackbar
 import com.himanshuvaza.statussaver.databinding.ActivityViewerBinding
 import com.himanshuvaza.statussaver.databinding.PageImageBinding
 import com.himanshuvaza.statussaver.databinding.PageVideoBinding
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlin.math.max
@@ -77,7 +83,7 @@ class ViewerActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         viewModel = ViewModelProvider(this)[ViewerViewModel::class.java]
-        viewModel.start(IntentCompat.getParcelableExtra(intent, EXTRA_URI, Uri::class.java))
+        viewModel.start(IntentCompat.getParcelableExtra(intent, EXTRA_URI, Uri::class.java), intent.getUris(EXTRA_PICKER_SELECTION))
 
         pagerAdapter = ViewerPagerAdapter(this)
         binding.pager.adapter = pagerAdapter
@@ -90,6 +96,13 @@ class ViewerActivity : AppCompatActivity() {
         binding.share.setOnClickListener { current()?.let { actions.share(listOf(it)) } }
         binding.delete.setOnClickListener { current()?.let { actions.confirmDelete(listOf(it)) } }
         binding.more.setOnClickListener { showMoreMenu() }
+        binding.select.setOnClickListener { current()?.let(viewModel::toggleSelection) }
+        binding.save.setOnClickListener { current()?.let(viewModel::save) }
+        if (viewModel.pickerMode) {
+            binding.share.isVisible = false
+            binding.delete.isVisible = false
+            binding.more.isVisible = false
+        }
 
         // Keep the overlays clear of the system bars; "ignoring visibility" so nothing jumps
         // when the bars are hidden in full-screen mode.
@@ -105,8 +118,28 @@ class ViewerActivity : AppCompatActivity() {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch { viewModel.items.collect(::renderItems) }
                 launch { viewModel.chromeVisible.collect(::renderChrome) }
+                if (viewModel.pickerMode) {
+                    launch {
+                        combine(viewModel.selection, viewModel.saved, viewModel.saving) { _, _, _ -> }
+                            .collect { renderPickerState() }
+                    }
+                    launch {
+                        viewModel.messages.collect { Snackbar.make(binding.root, it, Snackbar.LENGTH_SHORT).show() }
+                    }
+                }
             }
         }
+    }
+
+    /** Picker preview: the picker gets the selection and what was saved here back, however the viewer is closed. */
+    private fun renderPickerState() {
+        setResult(
+            RESULT_OK,
+            Intent()
+                .putUris(EXTRA_PICKER_SELECTION, viewModel.selection.value)
+                .putUris(EXTRA_PICKER_SAVED, viewModel.savedHere()),
+        )
+        renderTitle()
     }
 
     private fun current(): SavedStatus? = pagerAdapter.itemAt(binding.pager.currentItem)
@@ -130,7 +163,23 @@ class ViewerActivity : AppCompatActivity() {
         val item = current() ?: return
         viewModel.currentUri = item.uri
         binding.title.text = item.name
-        binding.counter.text = getString(R.string.viewer_position, binding.pager.currentItem + 1, pagerAdapter.itemCount)
+        val position = binding.pager.currentItem + 1
+        val alreadySaved = viewModel.pickerMode && item.uri in viewModel.saved.value
+        binding.counter.text = getString(
+            if (alreadySaved) R.string.viewer_position_saved else R.string.viewer_position,
+            position, pagerAdapter.itemCount,
+        )
+        if (viewModel.pickerMode) {
+            val selected = item.uri in viewModel.selection.value
+            val saving = item.uri in viewModel.saving.value
+            binding.select.isVisible = !alreadySaved
+            binding.select.isEnabled = !saving
+            binding.select.setImageResource(if (selected) R.drawable.ic_check_circle else R.drawable.ic_circle_outline)
+            binding.select.contentDescription = getString(if (selected) R.string.a11y_unselect else R.string.a11y_select)
+            binding.save.isVisible = !alreadySaved
+            binding.save.isEnabled = !saving
+            binding.save.alpha = if (saving) 0.4f else 1f
+        }
     }
 
     /** Tap toggles a clean, immersive view (top bar, video controls and system bars hidden). */
@@ -173,11 +222,26 @@ class ViewerActivity : AppCompatActivity() {
 
     companion object {
         private const val EXTRA_URI = "uri"
+        private const val EXTRA_PICKER_SELECTION = "picker_selection"
+        private const val EXTRA_PICKER_SAVED = "picker_saved"
 
+        /** Saved statuses, with Share / Delete / Info / Rename / Open with. */
         fun intent(context: Context, startAt: Uri): Intent =
             Intent(context, ViewerActivity::class.java).putExtra(EXTRA_URI, startAt)
+
+        /** Preview of the statuses in WhatsApp's folder, with Tick and Save buttons. */
+        fun pickerIntent(context: Context, startAt: Uri, selection: Set<Uri>): Intent =
+            intent(context, startAt).putUris(EXTRA_PICKER_SELECTION, selection)
+
+        fun previewResultFrom(data: Intent?): PreviewResult? {
+            val selection = data?.getUris(EXTRA_PICKER_SELECTION) ?: return null
+            return PreviewResult(selection, data.getUris(EXTRA_PICKER_SAVED).orEmpty())
+        }
     }
 }
+
+/** What the picker's preview hands back: the (changed) selection and the statuses it saved itself. */
+class PreviewResult(val selection: Set<Uri>, val saved: Set<Uri>)
 
 class ViewerViewModel(app: Application) : AndroidViewModel(app) {
 
@@ -193,18 +257,91 @@ class ViewerViewModel(app: Application) : AndroidViewModel(app) {
     /** The status on screen; kept here so rotation returns to the same one. */
     var currentUri: Uri? = null
 
+    /** Previewing WhatsApp's statuses for the picker instead of browsing saved ones. */
+    var pickerMode = false
+        private set
+
+    /** Picker mode: ticked statuses. */
+    private val _selection = MutableStateFlow<Set<Uri>>(emptySet())
+    val selection: StateFlow<Set<Uri>> = _selection.asStateFlow()
+
+    /** Picker mode: statuses in Downloads/StatusSaver (can't be ticked or saved again). */
+    private val _saved = MutableStateFlow<Set<Uri>>(emptySet())
+    val saved: StateFlow<Set<Uri>> = _saved.asStateFlow()
+    private var savedBefore: Set<Uri> = emptySet()
+
+    /** Picker mode: statuses being copied by the Save button right now. */
+    private val _saving = MutableStateFlow<Set<Uri>>(emptySet())
+    val saving: StateFlow<Set<Uri>> = _saving.asStateFlow()
+
+    /** One-off messages (Saved / failed); buffered so a rotation doesn't lose them. */
+    private val _messages = Channel<String>(Channel.BUFFERED)
+    val messages: Flow<String> = _messages.receiveAsFlow()
+
     private var started = false
 
-    fun start(startAt: Uri?) {
+    /** [pickerSelection] non-null = picker mode, starting with that selection. */
+    fun start(startAt: Uri?, pickerSelection: Set<Uri>?) {
         if (started) return
         started = true
         currentUri = startAt
+        if (pickerSelection != null) {
+            pickerMode = true
+            _selection.value = pickerSelection
+        }
         reload()
     }
 
     fun reload() {
-        viewModelScope.launch { _items.value = withContext(Dispatchers.IO) { repository.list() } }
+        val app = getApplication<Application>()
+        viewModelScope.launch {
+            if (pickerMode) {
+                val available = withContext(Dispatchers.IO) {
+                    runCatching { AvailableStatuses.load(app) }.getOrElse { AvailableStatuses(emptyList(), emptySet()) }
+                }
+                savedBefore = available.saved
+                _saved.value = available.saved
+                _items.value = available.items
+            } else {
+                _items.value = withContext(Dispatchers.IO) { repository.list() }
+            }
+        }
     }
+
+    fun toggleSelection(item: SavedStatus) {
+        if (!pickerMode || item.uri in _saved.value || item.uri in _saving.value) return
+        _selection.update { if (item.uri in it) it - item.uri else it + item.uri }
+    }
+
+    /** Picker mode: copies this one status to Downloads/StatusSaver straight away. */
+    fun save(item: SavedStatus) {
+        if (!pickerMode || item.uri in _saved.value || item.uri in _saving.value) return
+        val app = getApplication<Application>()
+        _saving.update { it + item.uri }
+        viewModelScope.launch {
+            val status = StatusFile(item.name, item.mimeType, item.uri, item.size, item.dateModifiedMs, item.file)
+            val outcome = withContext(Dispatchers.IO) {
+                runCatching { DownloadStore(app).save(status) }.getOrDefault(DownloadStore.Outcome.FAILED)
+            }
+            if (outcome != DownloadStore.Outcome.FAILED) {
+                _selection.update { it - item.uri }
+                _saved.update { it + item.uri }
+            }
+            _saving.update { it - item.uri }
+            _messages.send(
+                app.getString(
+                    when (outcome) {
+                        DownloadStore.Outcome.SAVED -> R.string.preview_saved
+                        DownloadStore.Outcome.ALREADY_EXISTS -> R.string.state_already_saved
+                        DownloadStore.Outcome.FAILED -> R.string.preview_save_failed
+                    }
+                )
+            )
+        }
+    }
+
+    /** Statuses saved with the Save button during this preview. */
+    fun savedHere(): Set<Uri> = _saved.value - savedBefore
 
     fun toggleChrome() {
         chromeVisible.value = !chromeVisible.value

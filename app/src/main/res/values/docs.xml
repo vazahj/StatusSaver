@@ -17,9 +17,10 @@
     <string name="doc_guidelines_body"><![CDATA[
 <b>Getting started</b><br>
 1. Open WhatsApp and view the statuses you want. Only statuses you have opened are stored on your phone, and WhatsApp removes them after about 24 hours.<br>
-2. Open Status Saver and tap <b>Download All Statuses</b>.<br>
+2. Open Status Saver and tap <b>Choose Statuses to Save</b>.<br>
 3. First time on Android 11 or later: tap <b>Continue</b>, check that the folder shown is <b>media</b> (inside Android), then tap <b>Use this folder</b> and <b>Allow</b>. You only do this once.<br>
-4. Saved statuses appear in the app and in your gallery under <b>Download/StatusSaver</b>.
+4. Tick the statuses you want to keep and tap <b>Save</b>. Tap a status to see it full-screen first; there you can tick it, or tap <b>Save</b> (⤓) to save just that one. Statuses marked <b>Saved</b> are already in your collection.<br>
+5. Saved statuses appear in the app and in your gallery under <b>Download/StatusSaver</b>.
 <p><b>Using your saved statuses</b></p>
 <ul>
 <li>Tap a status to view it full-screen. Swipe left or right for the next one.</li>
@@ -39,7 +40,7 @@
 <ul>
 <li><b>“No statuses found”</b>: open WhatsApp, view some statuses, then try again.</li>
 <li><b>“That folder doesn’t contain WhatsApp statuses”</b>: tap the button again and choose Android › media.</li>
-<li><b>Nothing new is saved</b>: statuses you already saved (even if renamed) are skipped on purpose.</li>
+<li><b>A status can’t be ticked</b>: it is marked Saved because you already saved it (even if you renamed it).</li>
 <li><b>Reset folder access</b>: Settings › Apps › Status Saver › Storage › Clear storage. This also forgets renamed files, so they may be saved again.</li>
 </ul>
 <p><b>Need help?</b><br>

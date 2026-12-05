@@ -52,6 +52,25 @@
                 android:textColor="#B3FFFFFF" />
         </LinearLayout>
 
+        <!-- Picker preview only: tick / untick this status (replaces Share, Delete and More). -->
+        <ImageButton
+            android:id="@+id/select"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/a11y_select"
+            android:scaleType="center"
+            android:src="@drawable/ic_circle_outline"
+            android:visibility="gone" />
+
+        <!-- Picker preview only: save this status right away. -->
+        <ImageButton
+            android:id="@+id/save"
+            style="@style/Widget.StatusSaver.ViewerButton"
+            android:contentDescription="@string/action_save"
+            android:src="@drawable/ic_download"
+            android:visibility="gone" />
+
         <ImageButton
             android:id="@+id/share"
             style="@style/Widget.StatusSaver.ViewerButton"

@@ -2,9 +2,27 @@
     <string name="app_name">Status Saver</string>
 
     <string name="title">Status Saver</string>
-    <string name="subtitle">Saves every status you have viewed in WhatsApp and WhatsApp Business to Downloads/StatusSaver.</string>
-    <string name="download_all">Download All Statuses</string>
+    <string name="subtitle">Pick the statuses you have viewed in WhatsApp and WhatsApp Business and save them to Downloads/StatusSaver.</string>
+    <string name="choose_statuses">Choose Statuses to Save</string>
     <string name="ready">Ready.</string>
+
+    <!-- Picker -->
+    <string name="picker_title">Choose statuses</string>
+    <string name="picker_hint">Tick the ones to save · tap to preview</string>
+    <string name="picker_all_saved">You have already saved all of these.</string>
+    <string name="picker_saved_badge">Saved</string>
+    <string name="save_none">Save</string>
+    <plurals name="save_selected">
+        <item quantity="one">Save %d status</item>
+        <item quantity="other">Save %d statuses</item>
+    </plurals>
+    <string name="state_already_saved">Already saved</string>
+    <string name="a11y_unselect">Unselect</string>
+    <string name="selection_clear">Clear selection</string>
+    <string name="viewer_position_saved">%1$d of %2$d · already saved</string>
+    <string name="action_save">Save</string>
+    <string name="preview_saved">Saved to Download/StatusSaver</string>
+    <string name="preview_save_failed">Couldn\'t save this status. It may have been removed by WhatsApp.</string>
 
     <string name="scanning">Looking for statuses…</string>
     <string name="saving_progress">Saving %1$d of %2$d…</string>
@@ -12,7 +30,7 @@
         <item quantity="one">%d status saved</item>
         <item quantity="other">%d statuses saved</item>
     </plurals>
-    <string name="no_new_statuses">No new statuses found</string>
+    <string name="already_saved_result">Those statuses were already saved.</string>
     <string name="no_statuses_found">No statuses found. Open WhatsApp, view some statuses, then try again.</string>
     <plurals name="some_failed">
         <item quantity="one">%d file could not be copied.</item>
@@ -36,7 +54,7 @@
         <item quantity="one">Saved statuses (%d)</item>
         <item quantity="other">Saved statuses (%d)</item>
     </plurals>
-    <string name="saved_empty">Statuses you download will appear here.</string>
+    <string name="saved_empty">Statuses you save will appear here.</string>
     <string name="saved_item_image">Image %s</string>
     <string name="saved_item_video">Video %s</string>
 

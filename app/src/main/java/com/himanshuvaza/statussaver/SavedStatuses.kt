@@ -41,7 +41,10 @@ import java.io.File
 // Model
 // ─────────────────────────────────────────────────────────────────────────────
 
-/** A status already saved in Downloads/StatusSaver. */
+/**
+ * A status shown in a grid or the viewer: usually one saved in Downloads/StatusSaver; in the
+ * picker, one still in WhatsApp's folder (see [StatusFile.toItem]).
+ */
 data class SavedStatus(
     /** MediaStore Downloads URI (Android 10+) or FileProvider URI (Android 7–9). Used for every action. */
     val uri: Uri,
@@ -266,8 +269,8 @@ class SavedStatusRepository(private val context: Context) {
         }
     }
 
-    // A renamed status must still count as "already saved", otherwise the next
-    // "Download All" would save the original again. We remember current → original name.
+    // A renamed status must still count as "already saved", otherwise the picker would offer
+    // the original again. We remember current → original name.
 
     private fun rememberRename(oldName: String, newName: String) {
         val prefs = prefs(context)
@@ -326,32 +329,54 @@ class ThumbnailLoader(private val context: Context) {
     }
 
     private fun decode(item: SavedStatus): Bitmap? {
+        val file = item.file
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             val size = Size(THUMB_PX, THUMB_PX)
-            item.thumbUri?.let { uri ->
+            // Saved: Images/Video entry first, then the Downloads URI. WhatsApp's folder: the document URI.
+            for (uri in listOfNotNull(item.thumbUri, item.uri.takeIf { file == null })) {
                 try {
                     return context.contentResolver.loadThumbnail(uri, size, null)
                 } catch (e: Exception) {
-                    // fall through to the Downloads URI
+                    // try the next source
                 }
             }
-            return context.contentResolver.loadThumbnail(item.uri, size, null)
+            // Status documents often have no provider thumbnail (videos especially): decode it ourselves.
+            if (file == null) return decodeUri(item)
         }
-        val file = item.file ?: return null
+        file ?: return null
         return if (item.isVideo) {
             @Suppress("DEPRECATION")
             ThumbnailUtils.createVideoThumbnail(file.path, MediaStore.Images.Thumbnails.MINI_KIND)
         } else {
-            decodeSampled(file.path)
+            val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+            BitmapFactory.decodeFile(file.path, bounds)
+            BitmapFactory.decodeFile(file.path, BitmapFactory.Options().apply { inSampleSize = sampleFor(bounds) })
         }
     }
 
-    private fun decodeSampled(path: String): Bitmap? {
+    @RequiresApi(Build.VERSION_CODES.Q)
+    private fun decodeUri(item: SavedStatus): Bitmap? {
+        if (item.isVideo) {
+            val retriever = MediaMetadataRetriever()
+            return try {
+                retriever.setDataSource(context, item.uri)
+                retriever.getScaledFrameAtTime(0, MediaMetadataRetriever.OPTION_CLOSEST_SYNC, THUMB_PX, THUMB_PX)
+            } finally {
+                runCatching { retriever.release() }
+            }
+        }
+        val resolver = context.contentResolver
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-        BitmapFactory.decodeFile(path, bounds)
+        resolver.openInputStream(item.uri)?.use { BitmapFactory.decodeStream(it, null, bounds) }
+        val opts = BitmapFactory.Options().apply { inSampleSize = sampleFor(bounds) }
+        return resolver.openInputStream(item.uri)?.use { BitmapFactory.decodeStream(it, null, opts) }
+    }
+
+    /** Largest power-of-two downscale that keeps both sides at least [THUMB_PX]. */
+    private fun sampleFor(bounds: BitmapFactory.Options): Int {
         var sample = 1
         while (bounds.outWidth / (sample * 2) >= THUMB_PX && bounds.outHeight / (sample * 2) >= THUMB_PX) sample *= 2
-        return BitmapFactory.decodeFile(path, BitmapFactory.Options().apply { inSampleSize = sample })
+        return sample
     }
 
     private companion object {
@@ -363,11 +388,17 @@ class ThumbnailLoader(private val context: Context) {
 // Grid
 // ─────────────────────────────────────────────────────────────────────────────
 
+/**
+ * Thumbnail grid. Saved statuses: long-press starts selection mode. Picker ([pickerMode]): every
+ * cell shows a tick box (tap it or long-press to select), and cells in [setSaved] show "Saved"
+ * and can't be selected.
+ */
 class SavedStatusAdapter(
     private val thumbnails: ThumbnailLoader,
     private val scope: CoroutineScope,
     private val onClick: (SavedStatus) -> Unit,
     private val onLongClick: (SavedStatus) -> Unit,
+    private val pickerMode: Boolean = false,
 ) : ListAdapter<SavedStatus, SavedStatusAdapter.Holder>(Diff) {
 
     class Holder(val binding: ItemSavedStatusBinding) : RecyclerView.ViewHolder(binding.root) {
@@ -375,16 +406,24 @@ class SavedStatusAdapter(
     }
 
     private var selection: Set<Uri> = emptySet()
+    private var saved: Set<Uri> = emptySet()
 
     /** Updates only the cells whose selected state changed (or all of them when the mode turns on/off). */
     fun setSelection(newSelection: Set<Uri>) {
         if (newSelection == selection) return
         val old = selection
         selection = newSelection
-        val modeChanged = old.isEmpty() != newSelection.isEmpty()
+        val modeChanged = !pickerMode && old.isEmpty() != newSelection.isEmpty()
         currentList.forEachIndexed { i, item ->
             if (modeChanged || (item.uri in old) != (item.uri in newSelection)) notifyItemChanged(i, PAYLOAD_SELECTION)
         }
+    }
+
+    /** Picker: statuses already in Downloads/StatusSaver. */
+    fun setSaved(newSaved: Set<Uri>) {
+        if (newSaved == saved) return
+        saved = newSaved
+        notifyItemRangeChanged(0, itemCount, PAYLOAD_SELECTION)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) =
@@ -401,11 +440,14 @@ class SavedStatusAdapter(
     private fun bindSelection(holder: Holder, item: SavedStatus, animate: Boolean) {
         val b = holder.binding
         val context = b.root.context
-        val selectionMode = selection.isNotEmpty()
+        val isSaved = pickerMode && item.uri in saved
+        val selectionMode = if (pickerMode) !isSaved else selection.isNotEmpty()
         val selected = item.uri in selection
 
         b.selectIcon.isVisible = selectionMode
         b.selectIcon.setImageResource(if (selected) R.drawable.ic_check_circle else R.drawable.ic_circle_outline)
+        b.savedBadge.isVisible = isSaved
+        b.thumb.imageAlpha = if (isSaved) SAVED_ALPHA else 255
 
         val scale = if (selected) SELECTED_SCALE else 1f
         if (animate) {
@@ -418,7 +460,11 @@ class SavedStatusAdapter(
 
         ViewCompat.setStateDescription(
             b.thumb,
-            if (selectionMode) context.getString(if (selected) R.string.state_selected else R.string.state_not_selected) else null,
+            when {
+                isSaved -> context.getString(R.string.state_already_saved)
+                selectionMode -> context.getString(if (selected) R.string.state_selected else R.string.state_not_selected)
+                else -> null
+            },
         )
     }
 
@@ -431,6 +477,8 @@ class SavedStatusAdapter(
         )
         b.thumb.setOnClickListener { onClick(item) }
         b.thumb.setOnLongClickListener { onLongClick(item); true }
+        // Picker: the tick box is its own 40dp button, so a tap on the picture can still open it.
+        if (pickerMode) b.selectIcon.setOnClickListener { onLongClick(item) }
         // TalkBack announces "double-tap and hold to Select".
         ViewCompat.replaceAccessibilityAction(
             b.thumb,
@@ -462,6 +510,7 @@ class SavedStatusAdapter(
     private companion object {
         const val PAYLOAD_SELECTION = "selection"
         const val SELECTED_SCALE = 0.85f
+        const val SAVED_ALPHA = 140 // of 255: already-saved statuses are dimmed in the picker
     }
 }
 

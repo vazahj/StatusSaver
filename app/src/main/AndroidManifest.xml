@@ -37,7 +37,12 @@
             </intent-filter>
         </activity>
 
-        <!-- Full-screen viewer for saved statuses (internal only). -->
+        <!-- Choose which WhatsApp statuses to save (internal only). -->
+        <activity
+            android:name=".PickerActivity"
+            android:exported="false" />
+
+        <!-- Full-screen viewer for saved statuses and the picker's preview (internal only). -->
         <activity
             android:name=".ViewerActivity"
             android:exported="false"

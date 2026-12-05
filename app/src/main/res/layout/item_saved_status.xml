@@ -26,14 +26,33 @@
         android:src="@drawable/ic_play_overlay"
         android:visibility="gone" />
 
-    <!-- Selection marker: empty ring / check, shown only in selection mode. -->
+    <!-- Selection marker: empty ring / check, shown in selection mode and always in the picker,
+         where it is also a 40dp tap target. TalkBack selects through the thumbnail's long-press action. -->
     <ImageView
         android:id="@+id/selectIcon"
-        android:layout_width="24dp"
-        android:layout_height="24dp"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
         android:layout_gravity="top|start"
-        android:layout_margin="6dp"
         android:importantForAccessibility="no"
+        android:padding="8dp"
         android:src="@drawable/ic_circle_outline"
+        android:visibility="gone" />
+
+    <!-- Picker only: this status is already in Downloads/StatusSaver. -->
+    <TextView
+        android:id="@+id/savedBadge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|start"
+        android:layout_margin="6dp"
+        android:background="@drawable/bg_saved_badge"
+        android:importantForAccessibility="no"
+        android:paddingStart="8dp"
+        android:paddingTop="2dp"
+        android:paddingEnd="8dp"
+        android:paddingBottom="2dp"
+        android:text="@string/picker_saved_badge"
+        android:textAppearance="?attr/textAppearanceLabelSmall"
+        android:textColor="@android:color/white"
         android:visibility="gone" />
 </com.himanshuvaza.statussaver.SquareFrameLayout>

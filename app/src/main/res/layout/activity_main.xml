@@ -53,7 +53,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
         android:minHeight="64dp"
-        android:text="@string/download_all"
+        android:text="@string/choose_statuses"
         android:textAppearance="?attr/textAppearanceTitleMedium"
         app:icon="@android:drawable/stat_sys_download_done"
         app:iconGravity="textStart" />

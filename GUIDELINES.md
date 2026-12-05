@@ -2,9 +2,10 @@
 
 ## Getting started
 1. Open WhatsApp and view the statuses you want. Only statuses you have opened are stored on your phone, and WhatsApp removes them after about 24 hours.
-2. Open Status Saver and tap **Download All Statuses**.
+2. Open Status Saver and tap **Choose Statuses to Save**.
 3. First time on Android 11 or later: tap **Continue**, check that the folder shown is **media** (inside *Android*), then tap **Use this folder** and **Allow**. You only do this once.
-4. Saved statuses appear in the app and in your gallery under **Download/StatusSaver**.
+4. Tick the statuses you want to keep and tap **Save**. Tap a status to see it full-screen first; there you can tick it, or tap **Save** (⤓) to save just that one. Statuses marked **Saved** are already in your collection.
+5. Saved statuses appear in the app and in your gallery under **Download/StatusSaver**.
 
 ## Using your saved statuses
 - Tap a status to view it full-screen. Swipe left or right for the next one.
@@ -22,7 +23,7 @@
 ## Troubleshooting
 - **"No statuses found"**: open WhatsApp, view some statuses, then try again.
 - **"That folder doesn't contain WhatsApp statuses"**: tap the button again and choose *Android › media*.
-- **Nothing new is saved**: statuses you already saved (even if renamed) are skipped on purpose.
+- **A status can't be ticked**: it is marked *Saved* because you already saved it (even if you renamed it).
 - **Reset folder access**: *Settings › Apps › Status Saver › Storage › Clear storage*. This also forgets renamed files, so they may be saved again.
 
 ## Need help?

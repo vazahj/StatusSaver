@@ -45,7 +45,6 @@ import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
-import java.io.InputStream
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Screen
@@ -65,11 +64,17 @@ class MainActivity : AppCompatActivity() {
     /** Share / Rename / Info / Delete, shared with the viewer. */
     private val actions = StatusActions(this, { binding.root }, { viewModel.refreshSaved() })
 
+    /** The picker returns the statuses the user ticked; only those are saved. */
+    private val pickerLauncher =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            if (result.resultCode == RESULT_OK) viewModel.save(PickerActivity.chosenFrom(result.data))
+        }
+
     /** Android 6–10: runtime storage permission. */
     private val legacyPermissionLauncher =
         registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { results ->
             if (results.values.all { it }) {
-                viewModel.saveAll()
+                openPicker()
             } else {
                 viewModel.showMessage(getString(R.string.permission_denied))
             }
@@ -91,7 +96,7 @@ class MainActivity : AppCompatActivity() {
                         contentResolver.takePersistableUriPermission(
                             treeUri, Intent.FLAG_GRANT_READ_URI_PERMISSION
                         )
-                        viewModel.saveAll()
+                        openPicker()
                     } catch (e: SecurityException) {
                         viewModel.showMessage(getString(R.string.folder_cancelled))
                     }
@@ -110,7 +115,7 @@ class MainActivity : AppCompatActivity() {
 
         viewModel = ViewModelProvider(this)[StatusViewModel::class.java]
 
-        binding.downloadButton.setOnClickListener { onDownloadClicked() }
+        binding.downloadButton.setOnClickListener { onChooseClicked() }
         binding.aboutButton.setOnClickListener { startActivity(Intent(this, AboutActivity::class.java)) }
 
         adapter = SavedStatusAdapter(
@@ -177,16 +182,21 @@ class MainActivity : AppCompatActivity() {
         binding.progress.setProgressCompat(state.progress, true)
     }
 
-    private fun onDownloadClicked() {
+    /** Makes sure the status folder can be read, then lets the user pick what to save. */
+    private fun onChooseClicked() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            if (StatusSources.hasFolderAccess(this)) viewModel.saveAll() else explainAndPickFolder()
+            if (StatusSources.hasFolderAccess(this)) openPicker() else explainAndPickFolder()
         } else {
             val missing = legacyPermissions().filter {
                 ContextCompat.checkSelfPermission(this, it) != PackageManager.PERMISSION_GRANTED
             }
-            if (missing.isEmpty()) viewModel.saveAll()
+            if (missing.isEmpty()) openPicker()
             else legacyPermissionLauncher.launch(missing.toTypedArray())
         }
+    }
+
+    private fun openPicker() {
+        pickerLauncher.launch(Intent(this, PickerActivity::class.java))
     }
 
     private fun legacyPermissions(): List<String> = buildList {
@@ -223,7 +233,7 @@ class StatusViewModel(app: Application) : AndroidViewModel(app) {
         val max: Int = 0,
     )
 
-    private data class CopyResult(val found: Int, val saved: Int, val failed: Int)
+    private data class CopyResult(val saved: Int, val failed: Int)
 
     private val _state = MutableStateFlow(UiState(message = app.getString(R.string.ready)))
     val state: StateFlow<UiState> = _state.asStateFlow()
@@ -267,12 +277,13 @@ class StatusViewModel(app: Application) : AndroidViewModel(app) {
         _state.value = UiState(message = message)
     }
 
-    fun saveAll() {
-        if (job?.isActive == true) return
+    /** Copies the statuses the user picked ([chosen] = their URIs in WhatsApp's folder). */
+    fun save(chosen: Set<Uri>) {
+        if (chosen.isEmpty() || job?.isActive == true) return
         val app = getApplication<Application>()
         job = viewModelScope.launch {
             _state.value = UiState(busy = true, message = app.getString(R.string.scanning))
-            val result = withContext(Dispatchers.IO) { runCatching { copyAll(app) } }
+            val result = withContext(Dispatchers.IO) { runCatching { copySelected(app, chosen) } }
             _state.value = UiState(message = result.fold(
                 onSuccess = { summarize(app, it) },
                 onFailure = { app.getString(R.string.error_generic, it.localizedMessage ?: it.javaClass.simpleName) },
@@ -281,13 +292,10 @@ class StatusViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    private suspend fun copyAll(context: Context): CopyResult {
-        val statuses = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            StatusSources.findWithSaf(context)
-        } else {
-            StatusSources.findWithFiles()
-        }
-        if (statuses.isEmpty()) return CopyResult(0, 0, 0)
+    private suspend fun copySelected(context: Context, chosen: Set<Uri>): CopyResult {
+        // Look them up again: WhatsApp may have removed some since they were picked.
+        val statuses = StatusSources.find(context).filter { it.uri in chosen }
+        val missing = chosen.size - statuses.size
 
         val store = DownloadStore(context)
         val alreadySaved = store.existingNames()
@@ -309,14 +317,13 @@ class StatusViewModel(app: Application) : AndroidViewModel(app) {
                 DownloadStore.Outcome.FAILED -> failed++
             }
         }
-        return CopyResult(statuses.size, saved, failed)
+        return CopyResult(saved, failed + missing)
     }
 
     private fun summarize(context: Context, r: CopyResult): String {
         val res = context.resources
         val main = when {
-            r.found == 0 -> context.getString(R.string.no_statuses_found)
-            r.saved == 0 && r.failed == 0 -> context.getString(R.string.no_new_statuses)
+            r.saved == 0 && r.failed == 0 -> context.getString(R.string.already_saved_result)
             else -> res.getQuantityString(R.plurals.saved_result, r.saved, r.saved)
         }
         return if (r.failed > 0) main + "\n" + res.getQuantityString(R.plurals.some_failed, r.failed, r.failed) else main
@@ -327,8 +334,22 @@ class StatusViewModel(app: Application) : AndroidViewModel(app) {
 // Finding statuses
 // ─────────────────────────────────────────────────────────────────────────────
 
-/** One status file, independent of whether it came from SAF or the file system. */
-class StatusFile(val name: String, val mimeType: String, val open: () -> InputStream?)
+/**
+ * One status in WhatsApp's folder: a SAF document URI (Android 11+) or a file:// URI (Android 10
+ * and below). The URI is stable between scans, so it identifies the status in the picker.
+ */
+class StatusFile(
+    val name: String,
+    val mimeType: String,
+    val uri: Uri,
+    val size: Long,
+    val dateModifiedMs: Long,
+    /** Android 10 and below only. */
+    val file: File? = null,
+) {
+    /** As a grid / viewer item: thumbnails and the viewer are shared with saved statuses. */
+    fun toItem() = SavedStatus(uri, thumbUri = null, name, mimeType, size, dateModifiedMs, file)
+}
 
 object StatusSources {
 
@@ -366,6 +387,12 @@ object StatusSources {
     fun pickerInitialUri(): Uri =
         DocumentsContract.buildDocumentUri(EXTERNAL_STORAGE_AUTHORITY, PRIMARY + "Android/media")
 
+    /** Every image/video status on the phone, newest first. */
+    fun find(context: Context): List<StatusFile> {
+        val found = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) findWithSaf(context) else findWithFiles()
+        return found.sortedByDescending { it.dateModifiedMs }
+    }
+
     // ---- Android 11+ (Storage Access Framework) --------------------------------
 
     fun hasFolderAccess(context: Context): Boolean =
@@ -389,7 +416,7 @@ object StatusSources {
         return docId == treeId || docId.startsWith(prefix)
     }
 
-    fun findWithSaf(context: Context): List<StatusFile> {
+    private fun findWithSaf(context: Context): List<StatusFile> {
         val resolver = context.contentResolver
         val found = LinkedHashMap<String, StatusFile>() // keyed by file name → de-duplicated
         val trees = resolver.persistedUriPermissions.filter { it.isReadPermission }.map { it.uri }
@@ -400,6 +427,8 @@ object StatusSources {
                     DocumentsContract.Document.COLUMN_DOCUMENT_ID,
                     DocumentsContract.Document.COLUMN_DISPLAY_NAME,
                     DocumentsContract.Document.COLUMN_MIME_TYPE,
+                    DocumentsContract.Document.COLUMN_SIZE,
+                    DocumentsContract.Document.COLUMN_LAST_MODIFIED,
                 )
                 try {
                     // One query per folder: much faster than DocumentFile.listFiles().
@@ -410,7 +439,7 @@ object StatusSources {
                             if (c.getString(2) == DocumentsContract.Document.MIME_TYPE_DIR) continue
                             val mime = mimeFor(name) ?: continue
                             val docUri = DocumentsContract.buildDocumentUriUsingTree(tree, docId)
-                            found.putIfAbsent(name, StatusFile(name, mime) { resolver.openInputStream(docUri) })
+                            found.putIfAbsent(name, StatusFile(name, mime, docUri, c.getLong(3), c.getLong(4)))
                         }
                     }
                 } catch (e: Exception) {
@@ -424,14 +453,17 @@ object StatusSources {
     // ---- Android 10 and below (direct file access) ------------------------------
 
     @Suppress("DEPRECATION") // Fine below Android 11 with READ_EXTERNAL_STORAGE + requestLegacyExternalStorage.
-    fun findWithFiles(): List<StatusFile> {
+    private fun findWithFiles(): List<StatusFile> {
         val root = Environment.getExternalStorageDirectory()
         val found = LinkedHashMap<String, StatusFile>()
         for (dir in STATUS_DIRS.map { File(root, it) }) {
             dir.listFiles()?.forEach { file ->
                 val mime = mimeFor(file.name)
                 if (file.isFile && mime != null) {
-                    found.putIfAbsent(file.name, StatusFile(file.name, mime) { file.inputStream() })
+                    found.putIfAbsent(
+                        file.name,
+                        StatusFile(file.name, mime, Uri.fromFile(file), file.length(), file.lastModified(), file),
+                    )
                 }
             }
         }
@@ -497,7 +529,7 @@ class DownloadStore(private val context: Context) {
         } ?: return Outcome.FAILED
 
         return try {
-            val input = status.open() ?: throw IOException("Cannot read ${status.name}")
+            val input = resolver.openInputStream(status.uri) ?: throw IOException("Cannot read ${status.name}")
             input.use { inp ->
                 val out = resolver.openOutputStream(uri) ?: throw IOException("Cannot write ${status.name}")
                 out.use { inp.copyTo(it, BUFFER_SIZE) }
@@ -530,7 +562,7 @@ class DownloadStore(private val context: Context) {
         val target = File(dir, status.name)
         if (target.exists()) return Outcome.ALREADY_EXISTS
         return try {
-            val input = status.open() ?: throw IOException("Cannot read ${status.name}")
+            val input = resolver.openInputStream(status.uri) ?: throw IOException("Cannot read ${status.name}")
             input.use { inp -> FileOutputStream(target).use { inp.copyTo(it, BUFFER_SIZE) } }
             // Make it show up in the gallery straight away.
             MediaScannerConnection.scanFile(context, arrayOf(target.absolutePath), arrayOf(status.mimeType), null)
