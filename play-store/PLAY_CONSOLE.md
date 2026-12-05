@@ -4,10 +4,14 @@ Store listing text lives in `fastlane/metadata/android/en-US/` (copy-paste each 
 
 | Field | File | Limit |
 |---|---|---|
-| App name | `title.txt` | 30 |
+| App name | `title.txt` ("Status Saver: No Ads" since versionCode 2; was "Status Saver: Save & Share") | 30 |
 | Short description | `short_description.txt` | 80 |
 | Full description | `full_description.txt` | 4000 |
 | Release notes (v1.0, versionCode 2) | `changelogs/2.txt` | 500 |
+
+> **Title risk (accepted on purpose):** Play's Metadata policy bans "price or promotional information" in the title,
+> and "No Ads" may count. If review rejects the listing for it, fall back to "Status Saver: Save & Share" and keep
+> "No ads" in the short description.
 
 ## App details
 - **App or game:** App · **Free or paid:** Free (cannot be changed to paid later)
