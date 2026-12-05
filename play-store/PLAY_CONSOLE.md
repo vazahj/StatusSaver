@@ -85,17 +85,17 @@ scripts written with an AI assistant). The icon is not labelled. Re-label any re
 3. Personal developer account created after Nov 2023: run a **Closed testing** track with **at least 12 testers for 14 days in a row** before you can apply for production.
 4. Every later release: bump `versionCode` (and `versionName`) in `app/build.gradle.kts` and add `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt`.
 
-## Console status (2 Dec 2026)
-App created as "Status Saver: Save & Share", package `com.himanshuvaza.statussaver`, default language en-US, App, Free.
-- Done and saved (not yet sent for review): store listing + graphics, store settings (category Tools, email, website),
-  privacy policy, sign-in details, ads, Advertising ID, content rating, target audience (13+), data safety,
-  government/financial/health, trader status.
-- **Closed testing - Alpha:** all 178 countries; release `1 (1.0)` with `app-release.aab` (versionCode 1, minSdk 24,
-  targetSdk 36, 978 KB install) and the en-US notes from `changelogs/1.txt`. Saved, **not** sent for review.
-  Only warning: no testers yet.
+## Console status (5 Dec 2026)
+Package `com.himanshuvaza.statussaver`, default language en-US, App, Free. Managed publishing is ON.
+- **Closed testing - Alpha:** release `1 (1.0)` (versionCode 1) published to testers on 4 Dec 2026, all 178 countries.
+  11 testers opted in (12 needed before the 14-day clock counts).
+- **Queued in Publishing overview, not yet submitted (5 Dec):** release `2 (1.0)` (versionCode 2, status picker) with
+  the update notes from `changelogs/2.txt`, plus store listing changes (title "Status Saver: No Ads", new short and
+  full description). Play's pre-review checks passed. The title shows "app name: Should not use keywords that
+  indicate price or promotion"; the short description's "ad-free" shows a "may not be promoted" notice. Both kept on purpose.
 
 **Next:**
-1. Testers tab → add at least 12 Gmail addresses (or one Google Group) → Save.
-2. Publishing overview → **Send for review** (sends listing, policy answers and the release together).
-3. After approval, share the opt-in link; keep 12+ testers opted in for 14 days in a row.
+1. Publishing overview → **Submit 4 changes for review**.
+2. After approval → Publishing overview → **Publish** (managed publishing: nothing goes live until you press it).
+3. Get one more tester opted in (12+), then keep 12+ opted in for 14 days in a row.
 4. Dashboard → **Apply for production**.
