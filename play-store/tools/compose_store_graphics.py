@@ -1,9 +1,11 @@
 """Builds the Play Store graphics from real app screenshots.
 
-  python compose_store_graphics.py <raw_screenshot_dir> <fastlane en-US dir>
+  python compose_store_graphics.py <raw_screenshot_dir> <fastlane en-US dir> [status_bar_px]
 
 Raw screenshots (1080x2400, demo content only: see demo_images.py and the "demo" build in
-play-store/PLAY_CONSOLE.md; status bar already replaced with a plain 12:00 one):
+play-store/PLAY_CONSOLE.md). The phone's own status bar (top status_bar_px rows, default 107 = realme
+RMX5070; `adb shell dumpsys window | grep statusBars` gives it) is painted over with a plain
+12:00 / wifi / signal / battery one; pass 0 to keep it as captured:
   1_picker.png 2_viewer_photo.png 3_viewer_video.png 4_select.png 5_info.png 7_privacy.png
 Writes: images/phoneScreenshots/1..6_en-US.png (1080x1920), images/featureGraphic.png (1024x500),
         images/icon.png (512x512).
@@ -17,6 +19,8 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 RAW = OUT = None                             # set from the command line in __main__
 FONT_BOLD = "C:/Windows/Fonts/segoeuib.ttf"
 FONT_REG = "C:/Windows/Fonts/segoeui.ttf"
+FONT_SEMI = "C:/Windows/Fonts/seguisb.ttf"
+STATUS_BAR = 107                             # px; overridden by the optional 3rd argument
 LAUNCHER_GREEN = (0x25, 0xD3, 0x66)          # same as res/values/colors.xml
 BG_TOP, BG_BOTTOM = (0x16, 0x9A, 0x52), (0x0B, 0x5E, 0x35)   # darker greens so white text stays readable
 SS = 4                                       # supersampling for smooth edges
@@ -121,13 +125,44 @@ def caption(draw, text, center_x, top, max_width, size=74):
         y += int(size * 1.18)
 
 
+def clean_status_bar(img, height):
+    """Replace the top `height` rows (the phone's status bar: real time, carrier and notification icons)
+    with a plain 12:00 / wifi / signal / battery bar that keeps the bar's own background."""
+    img = img.convert("RGB")
+    if height <= 0:
+        return img
+    k, w = SS, img.width
+    bar = Image.new("RGB", (w * k, height * k))
+    d = ImageDraw.Draw(bar)
+    for y in range(height):                  # background from the left edge, row by row (flat or gradient)
+        d.rectangle([0, y * k, w * k, y * k + k], fill=img.getpixel((6, y)))
+    bg = img.getpixel((6, height // 2))
+    fg = (255, 255, 255) if sum(bg) < 384 else (29, 27, 32)
+    u = height / 107 * k                     # sizes below are for a 107 px bar
+    cy = 61 * u
+    d.text((60 * u, cy), "12:00", font=ImageFont.truetype(FONT_SEMI, round(40 * u)), fill=fg, anchor="lm")
+    bx, bw, bh = (w - 60) * k - 26 * u, 26 * u, 42 * u           # battery
+    d.rounded_rectangle([bx + 7 * u, cy - bh / 2 - 4 * u, bx + bw - 7 * u, cy - bh / 2 + 2 * u], 2 * u, fill=fg)
+    d.rounded_rectangle([bx, cy - bh / 2, bx + bw, cy + bh / 2], 5 * u, fill=fg)
+    sx = bx - 22 * u                                              # cellular
+    d.polygon([(sx, cy - 19 * u), (sx, cy + 19 * u), (sx - 38 * u, cy + 19 * u)], fill=fg)
+    wx, wy, r = sx - 74 * u, cy + 18 * u, 40 * u                  # wifi
+    d.pieslice([wx - r, wy - r, wx + r, wy + r], 225, 315, fill=fg)
+    img.paste(bar.resize((w, height), Image.LANCZOS), (0, 0))
+    return img
+
+
+def raw(name):
+    return clean_status_bar(Image.open(os.path.join(RAW, name)), STATUS_BAR)
+
+
 def screenshots():
     out_dir = os.path.join(OUT, "images", "phoneScreenshots")
     os.makedirs(out_dir, exist_ok=True)
     for i, (name, text) in enumerate(SHOTS, 1):
         canvas = gradient((1080, 1920), BG_TOP, BG_BOTTOM).convert("RGBA")
         caption(ImageDraw.Draw(canvas), text, 540, 96, 980)
-        ph = phone(Image.open(os.path.join(RAW, name)), 690)
+        ph = phone(raw(name), 690)
         drop_shadow(canvas, ph, ((1080 - ph.width) // 2, 1920 - ph.height - 22))
         path = os.path.join(out_dir, f"{i}_en-US.png")
         canvas.convert("RGB").save(path, optimize=True)
@@ -144,7 +179,7 @@ def feature_graphic():
     f = ImageFont.truetype(FONT_REG, 33)
     d.text((66, 330), "Pick the statuses you want to save.", font=f, fill=(235, 255, 242))
     d.text((66, 374), "Private, offline and ad-free.", font=f, fill=(235, 255, 242))
-    ph = phone(Image.open(os.path.join(RAW, "1_picker.png")), 300)
+    ph = phone(raw("1_picker.png"), 300)
     drop_shadow(canvas, ph, (W - ph.width - 70, 52), blur=18, offset=10)
     path = os.path.join(OUT, "images", "featureGraphic.png")
     canvas.convert("RGB").save(path, optimize=True)
@@ -161,6 +196,8 @@ def store_icon():
 
 if __name__ == "__main__":
     RAW, OUT = sys.argv[1], sys.argv[2]
+    if len(sys.argv) > 3:
+        STATUS_BAR = int(sys.argv[3])
     os.makedirs(os.path.join(OUT, "images"), exist_ok=True)
     screenshots()
     feature_graphic()

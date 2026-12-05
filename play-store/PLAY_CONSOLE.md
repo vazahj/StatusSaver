@@ -76,8 +76,9 @@ To regenerate after UI changes (no emulator on this laptop; use a phone):
 2. `python play-store/tools/demo_images.py <dir>` makes the demo statuses; `adb push` them into that folder. In
    the app, grant that `media` folder when asked, then capture 1080×2400 screenshots (`emu.py` helps: `tap-id`,
    `long-id`, `shot`; set `emu.SERIAL` to the phone).
-3. Replace the phone's status bar (top 107 px on the realme) with a plain 12:00 one, then
-   `python play-store/tools/compose_store_graphics.py <raw dir> fastlane/metadata/android/en-US`
+3. `python play-store/tools/compose_store_graphics.py <raw dir> fastlane/metadata/android/en-US`
+   It paints over the phone's status bar with a plain 12:00 one (107 px on the realme; on another phone pass its
+   height as a 3rd argument, from `adb shell dumpsys window | grep statusBars`).
    (raw names: `1_picker.png 2_viewer_photo.png 3_viewer_video.png 4_select.png 5_info.png 7_privacy.png`).
 4. Afterwards delete the demo pictures the demo app saved into `Download/StatusSaver` (uppercase names);
    that folder is shared with the real app and the gallery.
