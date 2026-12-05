@@ -85,17 +85,18 @@ scripts written with an AI assistant). The icon is not labelled. Re-label any re
 3. Personal developer account created after Nov 2023: run a **Closed testing** track with **at least 12 testers for 14 days in a row** before you can apply for production.
 4. Every later release: bump `versionCode` (and `versionName`) in `app/build.gradle.kts` and add `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt`.
 
-## Console status (5 Dec 2026)
-Package `com.himanshuvaza.statussaver`, default language en-US, App, Free. Managed publishing is ON.
-- **Closed testing - Alpha:** release `1 (1.0)` (versionCode 1) published to testers on 4 Dec 2026, all 178 countries.
-  11 testers opted in (12 needed before the 14-day clock counts).
-- **Queued in Publishing overview, not yet submitted (5 Dec):** release `2 (1.0)` (versionCode 2, status picker) with
-  the update notes from `changelogs/2.txt`, plus store listing changes (title "Status Saver: No Ads", new short and
-  full description). Play's pre-review checks passed. The title shows "app name: Should not use keywords that
-  indicate price or promotion"; the short description's "ad-free" shows a "may not be promoted" notice. Both kept on purpose.
+## Console status (5 Dec 2026, 09:40)
+App "Status Saver: No Ads", package `com.himanshuvaza.statussaver`, default language en-US, App, Free. Managed publishing is ON
+(approved changes only go live when you press **Publish** in Publishing overview).
+- **Closed testing - Alpha:** release `2 (1.0)` (versionCode 2, status picker) published to testers on 5 Dec 2026
+  09:40, full rollout, all 178 countries. Replaced `1 (1.0)` (published 4 Dec). Notes from `changelogs/2.txt`.
+- **Store listing** published the same day: title "Status Saver: No Ads", new short and full description. Review
+  approved them, although the listing editor still shows "app name: Should not use keywords that indicate price or
+  promotion" and a "may not be promoted" notice on the short description ("ad-free").
+- **Testers:** 11 opted in (email list "Status Saver Testers"); 12 needed before the 14-day clock counts.
+- **Out of date:** screenshot 1 and the feature graphic still show the old "Download All Statuses" flow.
 
 **Next:**
-1. Publishing overview → **Submit 4 changes for review**.
-2. After approval → Publishing overview → **Publish** (managed publishing: nothing goes live until you press it).
-3. Get one more tester opted in (12+), then keep 12+ opted in for 14 days in a row.
-4. Dashboard → **Apply for production**.
+1. Get one more tester opted in (12+), then keep 12+ opted in for 14 days in a row.
+2. Replace screenshot 1 and the feature graphic with captures of the picker (needs a device or emulator).
+3. Dashboard → **Apply for production**.
