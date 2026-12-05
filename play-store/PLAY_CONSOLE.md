@@ -107,9 +107,8 @@ App "Status Saver: No Ads", package `com.himanshuvaza.statussaver`, default lang
   "Status Saver Testers"). Keep 12+ opted in for 14 days in a row.
 - **Graphics:** new feature graphic and screenshots uploaded on 5 Dec 2026 (asset names `featureGraphic_v2.png`,
   `1_en-US_v2.png` … `6_en-US_v2.png`; screenshot 3 reuses the identical `3_en-US.png`), all 7 labelled as AI-assisted
-  (icon not labelled). **Sent for review** the same day; they go live only after approval **and** a Publish press.
+  (icon not labelled). Review approved and **published** on 5 Dec 2026 (Publishing overview → Publish 2 changes).
 
 **Next:**
-1. When the graphics review is approved: Publishing overview → **Publish**.
-2. Keep 12+ testers opted in for 14 days in a row.
-3. Dashboard → **Apply for production**.
+1. Keep 12+ testers opted in for 14 days in a row.
+2. Dashboard → **Apply for production**.
