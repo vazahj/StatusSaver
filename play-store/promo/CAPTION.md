@@ -9,7 +9,7 @@ Images (made by `play-store/tools/tester_creative.py`):
 I've built my first Android app, **Status Saver** 🎉
 Before Google lets me publish it, I need **12+ people to test it for 14 days**.
 
-It's free, has no ads and collects no data. It saves the statuses you've viewed in one tap.
+It's free, has no ads and collects no data. Pick the statuses you've viewed and save just the ones you want.
 
 👉 Reply with your **Gmail address** and I'll send you the invite link.
 (Android phones only.)
@@ -18,7 +18,7 @@ It's free, has no ads and collects no data. It saves the statuses you've viewed 
 
 I've just finished my first Android app: **Status Saver**. 🚀
 
-It saves the photo and video statuses you've viewed in one tap, shows them in a clean gallery,
+It lets you pick the photo and video statuses you've viewed and save just the ones you want, shows them in a clean gallery,
 and lets you share, rename or delete them. It's free, works offline, has no ads and collects no data.
 
 Google Play asks new developers to run a closed test with at least 12 testers for 14 days before

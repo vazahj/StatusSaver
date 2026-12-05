@@ -2,7 +2,7 @@
 
   python tester_creative.py <raw_screenshot_dir> <out_dir>
 
-Uses the raw 1_main.png emulator screenshot (see compose_store_graphics.py) and writes:
+Uses the raw 1_picker.png capture (see compose_store_graphics.py, which also replaces its status bar) and writes:
   tester_story_1080x1920.png   WhatsApp Status / Instagram & Facebook Stories
   tester_post_1080x1080.png    feed posts, groups, LinkedIn
 """
@@ -11,8 +11,8 @@ import sys
 
 from PIL import Image, ImageDraw, ImageFont
 
-from compose_store_graphics import (BG_BOTTOM, BG_TOP, FONT_BOLD, FONT_REG, LAUNCHER_GREEN, drop_shadow, glyph,
-                                    gradient, phone)
+from compose_store_graphics import (BG_BOTTOM, BG_TOP, FONT_BOLD, FONT_REG, LAUNCHER_GREEN, STATUS_BAR,
+                                    clean_status_bar, drop_shadow, glyph, gradient, phone)
 
 FONT_SEMI = "C:/Windows/Fonts/seguisb.ttf"
 WHITE = (255, 255, 255)
@@ -25,6 +25,10 @@ STEPS = [
     ("Keep it for 14 days", "use it now and then, that’s all"),
 ]
 PERKS = ["Free", "No ads", "No tracking", "Android 7+"]
+
+
+def screen(raw):
+    return clean_status_bar(Image.open(os.path.join(raw, "1_picker.png")), STATUS_BAR)
 
 
 def font(path, size):
@@ -74,16 +78,16 @@ def story(raw, out):
 
     d.text((72, 320), "Help me launch", font=font(FONT_BOLD, 92), fill=WHITE)
     d.text((72, 424), "my first app", font=font(FONT_BOLD, 92), fill=WHITE)
-    d.text((72, 556), "Save the statuses you’ve viewed in one", font=font(FONT_REG, 38), fill=MINT)
-    d.text((72, 604), "tap. I need 12+ testers before it can go", font=font(FONT_REG, 38), fill=MINT)
-    d.text((72, 652), "live on Google Play.", font=font(FONT_REG, 38), fill=MINT)
+    d.text((72, 556), "Pick and save the statuses you’ve viewed.", font=font(FONT_REG, 38), fill=MINT)
+    d.text((72, 604), "I need 12+ testers before it can go live", font=font(FONT_REG, 38), fill=MINT)
+    d.text((72, 652), "on Google Play.", font=font(FONT_REG, 38), fill=MINT)
 
     steps(d, 72, 820, 228, size=42, sub_size=29, circle=62)
     d.text((72, 1500), "Takes about 2 minutes to join.", font=font(FONT_SEMI, 34), fill=WHITE)
     d.text((72, 1546), "Your feedback shapes version 1.", font=font(FONT_REG, 32), fill=MINT)
 
     c.alpha_composite(layer)
-    ph = phone(Image.open(os.path.join(raw, "1_main.png")), 400)
+    ph = phone(screen(raw), 400)
     drop_shadow(c, ph, (W - ph.width - 40, 760), blur=26, offset=16)
 
     d = ImageDraw.Draw(c)
@@ -111,13 +115,13 @@ def post(raw, out):
 
     d.text((64, 240), "Help me launch", font=font(FONT_BOLD, 70), fill=WHITE)
     d.text((64, 320), "my first app", font=font(FONT_BOLD, 70), fill=WHITE)
-    d.text((64, 422), "Free app that saves the statuses", font=font(FONT_REG, 30), fill=MINT)
+    d.text((64, 422), "Free app to pick and save the statuses", font=font(FONT_REG, 30), fill=MINT)
     d.text((64, 460), "you’ve viewed. I need 12+ testers.", font=font(FONT_REG, 30), fill=MINT)
 
     steps(d, 64, 548, 118, size=34, sub_size=24, circle=52)
     c.alpha_composite(layer)
 
-    ph = phone(Image.open(os.path.join(raw, "1_main.png")), 330)
+    ph = phone(screen(raw), 330)
     drop_shadow(c, ph, (W - ph.width - 56, 150), blur=22, offset=14)
 
     layer = Image.new("RGBA", c.size, (0, 0, 0, 0))
