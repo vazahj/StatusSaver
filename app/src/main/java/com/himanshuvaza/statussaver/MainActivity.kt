@@ -357,8 +357,11 @@ object StatusSources {
     private const val PRIMARY = "primary:"
     private const val STATUSES_DIR_NAME = ".Statuses"
 
-    /** Status folders, relative to the root of the phone's main shared storage. */
-    private val STATUS_DIRS = listOf(
+    /**
+     * Status folders, relative to the root of the phone's main shared storage. The "demo" build
+     * (store screenshots) reads only its own demo folder instead.
+     */
+    private val STATUS_DIRS = BuildConfig.DEMO_STATUS_DIR.takeIf { it.isNotEmpty() }?.let(::listOf) ?: listOf(
         // Current location (WhatsApp 2.21+, required on Android 11+).
         "Android/media/com.whatsapp/WhatsApp/Media/.Statuses",
         "Android/media/com.whatsapp.w4b/WhatsApp Business/Media/.Statuses",

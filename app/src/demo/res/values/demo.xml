@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "demo" build only (store screenshots): its own launcher name and always the light theme. -->
+<resources>
+    <string name="app_name" translatable="false">Status Saver Demo</string>
+    <style name="Theme.WhatsAppStatusSaver" parent="Theme.Material3.Light.NoActionBar" />
+</resources>

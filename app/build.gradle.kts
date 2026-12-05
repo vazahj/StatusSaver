@@ -29,6 +29,9 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        // Empty = read WhatsApp's real status folders. Only the "demo" build below sets it.
+        buildConfigField("String", "DEMO_STATUS_DIR", "\"\"")
     }
 
     signingConfigs {
@@ -52,6 +55,18 @@ android {
                 enable = true
             }
         }
+        // Store screenshots only (play-store/PLAY_CONSOLE.md): installs next to the real app as
+        // "Status Saver Demo", light theme, and reads statuses only from its own demo folder, never
+        // from WhatsApp. Build with ./gradlew assembleDemo; never upload it.
+        create("demo") {
+            initWith(getByName("debug"))
+            applicationIdSuffix = ".demo"
+            matchingFallbacks += listOf("debug")
+            buildConfigField(
+                "String", "DEMO_STATUS_DIR",
+                "\"Android/media/com.himanshuvaza.statussaver.demo/Demo/.Statuses\"",
+            )
+        }
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
@@ -59,6 +74,7 @@ android {
     }
     buildFeatures {
         viewBinding = true
+        buildConfig = true
     }
 }
 

@@ -59,19 +59,28 @@ If a reviewer ever asks how to test, use:
 | Feature graphic | `featureGraphic.png` | 1024 × 500 |
 | Phone screenshots | `phoneScreenshots/1_en-US.png` … `6_en-US.png` | 1080 × 1920 |
 
-Screenshots are real captures of the release build on an emulator, filled with original demo
-images (no people, no real contacts' statuses) and framed with a caption:
-1. Save every status in one tap (grid) · 2. View full-screen, swipe and zoom · 3. Play videos right in the app ·
+Screenshots are real captures of the app filled with original demo images (no people, no real contacts'
+statuses), framed with a caption:
+1. Choose which statuses to save (picker) · 2. View full-screen, swipe and zoom · 3. Play videos right in the app ·
 4. Share or delete several at once · 5. Rename, share and see every detail · 6. Private by design (privacy policy)
 
-**Out of date since versionCode 2** (choose-and-save picker): screenshot 1's caption and the feature graphic
-("Save statuses in one tap", old "Download All Statuses" button) need new captures that show the picker.
+Feature graphic: "Status Saver" / "Pick the statuses you want to save." / "Private, offline and ad-free." with the picker.
+Screenshots 1, 2, 4, 5, 6 and the feature graphic were recaptured on 5 Dec 2026 for versionCode 2 (realme, demo
+build); screenshot 3 is still the original emulator capture (no demo video on the phone; the video viewer is unchanged).
 
-To regenerate after UI changes (`play-store/tools/`):
-1. `python demo_images.py <dir>` makes the demo statuses; push them to
-   `/sdcard/Android/media/com.whatsapp/WhatsApp/Media/.Statuses` on the **StatusSaverShots** emulator.
-2. Install the release APK there, run the app and capture 1080×2400 screenshots (`emu.py` helps: `tap-id`, `long-id`, `shot`).
-3. `python compose_store_graphics.py <raw dir> fastlane/metadata/android/en-US`
+To regenerate after UI changes (no emulator on this laptop; use a phone):
+1. `./gradlew assembleDemo` and install `app/build/outputs/apk/demo/app-demo.apk`. The **demo** build type
+   (applicationId `….statussaver.demo`, "Status Saver Demo", light theme) reads statuses only from
+   `/sdcard/Android/media/com.himanshuvaza.statussaver.demo/Demo/.Statuses`, never from WhatsApp, so real
+   statuses can't appear. Never upload it.
+2. `python play-store/tools/demo_images.py <dir>` makes the demo statuses; `adb push` them into that folder. In
+   the app, grant that `media` folder when asked, then capture 1080×2400 screenshots (`emu.py` helps: `tap-id`,
+   `long-id`, `shot`; set `emu.SERIAL` to the phone).
+3. Replace the phone's status bar (top 107 px on the realme) with a plain 12:00 one, then
+   `python play-store/tools/compose_store_graphics.py <raw dir> fastlane/metadata/android/en-US`
+   (its SHOTS captions and feature-graphic text still need the wording above).
+4. Afterwards delete the demo pictures the demo app saved into `Download/StatusSaver` (uppercase names);
+   that folder is shared with the real app and the gallery.
 
 Never use the WhatsApp logo, WhatsApp screenshots, or real people's statuses in store graphics.
 
@@ -94,9 +103,11 @@ App "Status Saver: No Ads", package `com.himanshuvaza.statussaver`, default lang
   approved them, although the listing editor still shows "app name: Should not use keywords that indicate price or
   promotion" and a "may not be promoted" notice on the short description ("ad-free").
 - **Testers:** 11 opted in (email list "Status Saver Testers"); 12 needed before the 14-day clock counts.
-- **Out of date:** screenshot 1 and the feature graphic still show the old "Download All Statuses" flow.
+- **Graphics:** new screenshots 1, 2, 4, 5, 6 and feature graphic are in the repo (5 Dec) but **not uploaded yet**;
+  the Console still shows the old "Download All Statuses" ones.
 
 **Next:**
 1. Get one more tester opted in (12+), then keep 12+ opted in for 14 days in a row.
-2. Replace screenshot 1 and the feature graphic with captures of the picker (needs a device or emulator).
+2. Upload the new feature graphic and screenshots 1, 2, 4, 5, 6 (store listing), label them as AI-assisted,
+   send for review and Publish.
 3. Dashboard → **Apply for production**.

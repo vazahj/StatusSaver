@@ -10,6 +10,7 @@ Reading: Android 11+ = SAF persisted tree grant on Android/media; Android 10 and
 Saving: Android 10+ = MediaStore.Downloads, RELATIVE_PATH Download/StatusSaver; Android 9 and below = File + MediaScanner.
 Build (debug): ./gradlew assembleDebug   (JAVA_HOME = Android Studio's jbr)
 Lint: ./gradlew lintDebug
+Store screenshots: ./gradlew assembleDemo = "demo" build type (….statussaver.demo, reads only its own demo folder, BuildConfig.DEMO_STATUS_DIR); steps in play-store/PLAY_CONSOLE.md. Never upload it.
 Release: ./gradlew bundleRelease (Play upload .aab) / assembleRelease (APK to test). Signing from keystore.properties (gitignored); always test the release APK on a phone (R8).
 Edge-to-edge: every Activity calls enableEdgeToEdge() + View.padForSystemBars() (Insets.kt); ViewerActivity handles its own insets.
 Conventions:
